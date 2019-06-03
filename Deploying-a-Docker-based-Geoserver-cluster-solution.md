@@ -6,6 +6,8 @@ A Docker swarm is based on a manager/worker node structure, where the nodes are 
 
 1. I created 3 instances on the Plume Openstack cluster, using the Ubuntu 19.04 Disco image. 
 
+![](https://raw.githubusercontent.com/alexander-petkov/wfas/master/random%20files/Screenshot%20from%202019-06-03%2003-24-22.png)
+
 1. Next, I installed docker on each of the nodes:
 
 `sudo apt update`

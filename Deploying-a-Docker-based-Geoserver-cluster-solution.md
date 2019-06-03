@@ -76,7 +76,7 @@ Gabriel Roldan's 2019 FOSS4G presentation on Geoserver clustering (in Spanish):
 
 https://groldan.github.io/2019_foss4g-ar_taller_geoserver/
 
-The lengthy tutorials from Geosolutions:
+The lengthy tutorial pages on this topic from Geosolutions:
 
 https://geoserver.geo-solutions.it/edu/en/clustering/clustering/active/index.html
 

@@ -72,14 +72,20 @@ Following a successful build, these iamges should now be listed with `sudo docke
 
 ### Materials I used 
 
-Gabriel Roldan's 2019 FOSS4G presentation on Geoserver clustering (in Spanish):
+* Gabriel Roldan's 2019 FOSS4G presentation on Geoserver clustering (in Spanish):
 
 https://groldan.github.io/2019_foss4g-ar_taller_geoserver/
 
-The lengthy tutorial pages on this topic from Geosolutions:
+* The lengthy tutorial pages on this topic from Geosolutions:
 
 https://geoserver.geo-solutions.it/edu/en/clustering/clustering/active/index.html
 
-Gabriel Roldan's thread on the Geoserver mailing list
+* Gabriel Roldan's thread on the Geoserver mailing list
 
 http://osgeo-org.1560.x6.nabble.com/Geoserver-and-JMS-clustering-td5403395.html
+
+* GeoServer Clustering Revisited: Getting Your Docker On
+
+https://vimeo.com/246199046
+
+* Trial and error

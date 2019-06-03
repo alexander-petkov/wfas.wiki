@@ -64,5 +64,8 @@ Following a successful build, these iamges should now be listed with `sudo docke
 
 `sudo docker stack ps gs_stack`
 
+![](https://raw.githubusercontent.com/alexander-petkov/wfas/master/random%20files/Screenshot%20from%202019-06-03%2004-47-56.png)
 
 `sudo docker service ls`
+
+![](https://raw.githubusercontent.com/alexander-petkov/wfas/master/random%20files/Screenshot%20from%202019-06-03%2004-48-12.png)

@@ -90,7 +90,7 @@ https://vimeo.com/246199046
 
 * Trial and error
 
-###Some peculiarities
+### Some peculiarities
 
 I haven't been able to leverage Docker's built-in routing mesh and load balancing capabilities so far. In order to get clustering working, I resorted to using the "host" networking mode. Maybe I need to change the connection type to the broker on all cluster instances. 
 

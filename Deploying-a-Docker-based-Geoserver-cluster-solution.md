@@ -69,3 +69,16 @@ Following a successful build, these iamges should now be listed with `sudo docke
 `sudo docker service ls`
 
 ![](https://raw.githubusercontent.com/alexander-petkov/wfas/master/random%20files/Screenshot%20from%202019-06-03%2004-48-12.png)
+
+### Materials I used 
+
+Gabriel Roldan's 2019 FOSS4G presentation on Geoserver clustering (in Spanish):
+
+https://groldan.github.io/2019_foss4g-ar_taller_geoserver/
+
+The lengthy tutorials from Geosolutions:
+
+https://geoserver.geo-solutions.it/edu/en/clustering/clustering/active/index.html
+
+Gabriel Roldan's thread on the Geoserver mailing list
+

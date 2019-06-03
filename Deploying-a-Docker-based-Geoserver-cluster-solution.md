@@ -4,8 +4,8 @@ Here I will document the steps I took along with any issues encountered during d
 
 A Docker swarm is based on a manager/worker node structure, where the nodes are either physical machines or virtual instances. 
 
-1. I initialized 3 instances on the Plume Openstack cluster, using the Ubuntu 19.04 Disco image. 
-1. Next, I installed docker
+1. I created 3 instances on the Plume Openstack cluster, using the Ubuntu 19.04 Disco image. 
+1. Next, I installed docker on each of the nodes:
 
 `sudo apt update`
 
@@ -14,3 +14,7 @@ A Docker swarm is based on a manager/worker node structure, where the nodes are 
 3. Then initialized the swarm:
 
 `sudo docker swarm init --advertise-addr <MANAGER-IP>`
+
+4. Added the worker nodes:
+
+`sudo docker swarm join --token sometoken <MANAGER-IP/MANAGER PORT>`

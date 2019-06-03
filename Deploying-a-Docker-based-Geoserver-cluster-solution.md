@@ -82,3 +82,4 @@ https://geoserver.geo-solutions.it/edu/en/clustering/clustering/active/index.htm
 
 Gabriel Roldan's thread on the Geoserver mailing list
 
+http://osgeo-org.1560.x6.nabble.com/Geoserver-and-JMS-clustering-td5403395.html

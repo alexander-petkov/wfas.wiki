@@ -1,4 +1,4 @@
-Here I will throw the steps I took along with any issues encountered during deployment of a Geoserver cluster with Docker. 
+Here I will document the steps I took along with any issues encountered during deployment of a Geoserver cluster with Docker. 
 
 ### Initialize a Docker swarm and add nodes
 

@@ -25,3 +25,33 @@ A Docker swarm is based on a manager/worker node structure, where the nodes are 
 5. Created a local image repository:
 
 `sudo docker service create --name registry --publish 5000:5000 registry:2`
+
+### Build images and deploy the stack
+
+I based this stack on the [activemq Dockerfile](https://github.com/groldan/2019_foss4g-ar_taller_geoserver/blob/master/docker/geoserver/Dockerfile) from G Roldan's 2019 FOSS4G presentation, and the kartoza/geoserver docker image. 
+
+1. Some customizations were necessary, hence the need for the local registry in Step 5 above. Most notably, these customizations were:
+
+* Modifying the path for the GEOSERVER_DATA_DIR environment variable to match the path specified in the kartoza/geoserver image:
+
+`ENV GEOSERVER_DATA_DIR /opt/geoserver/data_dir`
+
+* Adding the jms-clustering plugin to the list of extensions in the setup.sh script for the kartoza/geoserver image:
+
+`geoserver-${GS_VERSION:0:4}-SNAPSHOT-jms-cluster-plugin.zip`
+
+There were a few other changes, such as geoserver download URL since the public server rebuild, and creation of directories. I should include a file with my changes.
+
+2. Build the Docker images:
+
+`sudo docker build --tag 'localhost:5000/geoserver:2.15.1' .`
+
+`sudo docker build --tag 'localhost:5000/activemqbroker:2.15.1' .`
+
+Following a successful build, these iamges should now be listed with `sudo docker image ls`
+
+3. Push these images to the local registry:
+
+`sudo docker push localhost:5000/geoserver:2.15.1`
+  
+`sudo docker push localhost:5000/activemqbroker:2.15.1`

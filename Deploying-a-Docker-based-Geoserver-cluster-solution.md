@@ -21,3 +21,7 @@ A Docker swarm is based on a manager/worker node structure, where the nodes are 
 4. Added the worker nodes:
 
 `sudo docker swarm join --token sometoken <MANAGER-IP/MANAGER PORT>`
+
+5. Created a local image repository:
+
+`sudo docker service create --name registry --publish 5000:5000 registry:2`

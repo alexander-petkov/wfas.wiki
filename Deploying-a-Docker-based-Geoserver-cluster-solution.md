@@ -55,3 +55,14 @@ Following a successful build, these iamges should now be listed with `sudo docke
 `sudo docker push localhost:5000/geoserver:2.15.1`
   
 `sudo docker push localhost:5000/activemqbroker:2.15.1`
+
+4. Finally, deploy the stack:
+
+`sudo docker stack deploy -c docker-geoserver.stack.yml gs_stack`
+
+5. Inspect the status of the deployment
+
+`sudo docker stack ps gs_stack`
+
+
+`sudo docker service ls`

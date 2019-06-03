@@ -89,3 +89,15 @@ http://osgeo-org.1560.x6.nabble.com/Geoserver-and-JMS-clustering-td5403395.html
 https://vimeo.com/246199046
 
 * Trial and error
+
+###Some peculiarities
+
+I haven't been able to leverage Docker's built-in routing mesh and load balancing capabilities so far. In order to get clustering working, I resorted to using the "host" networking mode. Maybe I need to change the connection type to the broker on all cluster instances. 
+
+* Front end proxy/load ballancer. 
+
+HAProxy (in my case, deployed on a separate VM) requires manual config, which is not optimal. 
+
+Traeffic seems to be the currently widely acceppted and actively developed solution. It is pretty complicated to configure. But, if any services are scaled, it is dynamically reconfigured. Also, I had problems with having a session persist on the Master Geoserver instance. 
+
+dockercloud/haproxy is also capable of dynamic configuration. However, it is not being developed actively anymore.

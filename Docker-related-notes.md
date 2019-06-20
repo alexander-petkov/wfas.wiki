@@ -8,4 +8,10 @@ https://www.digitalocean.com/community/tutorials/how-to-remove-docker-images-con
 ### Initialize a Docker swarm
 
 Use "docker swarm init" to initialize a swarm, or "docker swarm join" to add nodes. 
- 
+
+### Deploying a Docker stack
+Geoserver and Postgres/Postgis stacks are curently deployed on VM instances running Ubuntu 19.04, and configured as a docker swarm. 
+```
+sudo docker stack deploy -c docker-compose.yml pg_stack
+sudo docker stack deploy -c docker-geoserver.stack.yml gs_stack
+```

@@ -1,4 +1,3 @@
-# Geoserver REST API 
 ## Configuring a new coveragestore via REST:
 ```bash
 curl -v -u user:pass -XPOST -H "Content-type: application/xml" -d @coveragestore.xml "http://someurl:8081/geoserver/rest/workspaces/weather/coveragestores/"

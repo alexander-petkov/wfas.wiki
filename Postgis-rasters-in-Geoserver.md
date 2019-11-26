@@ -26,6 +26,8 @@ I used the **raster2pgsql** utility. On  Ubuntu, it is a part of the postgis pac
 
 ### Loading the raster:
 
+Assuming that the target database has been created, and the Postgis extension enabled, we can store the output from **raster2pgsql** in the database: 
+
 `psql -Uusername dbname -h hostname -f test.sql`
 
 ### Multiband raster in Postgis (this is what I used):
@@ -52,6 +54,100 @@ The _-separate_ option configures each raster as a separate band.
 
 2. [Importing multiple rasters](https://subscription.packtpub.com/book/big_data_and_business_intelligence/9781849518666/1/ch01lvl1sec17/importing-multiple-rasters-at-a-time) 
 
+## Installing the imagemosaic-jdbs plugin
+
+The plugin jar can be downloaded, and placed in Geoserver's WEB-INF/lib directory. A successfull installation will have this plugin listed as one of the available formats:
+
+![](https://docs.geoserver.org/latest/en/user/_images/snapshot1.png)
+
 ## Configuring a Coveragestore using the imagemosaic-jdbs plugin. 
 
+A coveragestore backed by this plugin relies on 3 configuration files:
+
+1. connect.pgraster.xml.inc
+
+```xml
+<connect>
+   <dstype value="DBCP"/>
+   <username value="user"/>
+   <password value="pass"/>
+   <jdbcUrl value="jdbc:postgresql://somehost:port/dbname"/>
+   <driverClassName value="org.postgresql.Driver"/>
+   <maxActive value="10"/>
+   <maxIdle value="0"/>
+</connect>
+```
+
+2. mapping.pgraster.xml.inc
+
+```xml
+<spatialExtension name="pgraster"/>
+ <mapping>
+      <masterTable name="MOSAIC" >
+              <coverageNameAttribute name="name"/>
+              <maxXAttribute name="maxX"/>
+              <maxYAttribute name="maxY"/>
+              <minXAttribute name="minX"/>
+              <minYAttribute name="minY"/>
+              <resXAttribute name="resX"/>
+              <resYAttribute name="resY"/>
+              <tileTableNameAtribute  name="TileTable" />
+      </masterTable>
+      <tileTable>
+              <blobAttributeName name="rast" />
+      </tileTable>
+</mapping>
+```
+The MOSAIC master table listed above needs to be created:
+
+```sql
+create table MOSAIC (NAME varchar(254) not null,
+         TileTable varchar(254)not null,
+         minX FLOAT8,minY FLOAT8, maxX FLOAT8, maxY FLOAT8,resX FLOAT8, resY FLOAT8,
+         primary key (NAME,TileTable));
+```
+And then, populated with rows, containing the names for the main raster table and overview tables:
+
+```sql
+insert into MOSAIC(NAME,TileTable) values ('rtma_jdbc','rtma');
+insert into MOSAIC(NAME,TileTable) values ('rtma_jdbc','o_2_rtma');
+insert into MOSAIC(NAME,TileTable) values ('rtma_jdbc','o_4_rtma');
+insert into MOSAIC(NAME,TileTable) values ('rtma_jdbc','o_8_rtma');
+insert into MOSAIC(NAME,TileTable) values ('rtma_jdbc','o_16_rtma');
+...
+```
+rtma_jdbc is the name of the coverage, and the other values are raster table names for our coverage.
+
+3. coveragename.pgraster.xml
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE ImageMosaicJDBCConfig [
+      <!ENTITY mapping PUBLIC "mapping"  "mapping.pgraster.xml.inc">
+      <!ENTITY connect PUBLIC "connect"  "connect.pgraster.xml.inc">
+]>
+
+<config version="1.0">
+      <coverageName name="rtma_jdbc"/>
+      <coordsys name="EPSG:45558"/>
+      <!-- interpolation 1 = nearest neighbor, 2 = bipolar, 3 = bicubic -->
+      <scaleop  interpolation="1"/>
+ <axisOrder ignore="false"/>
+      &mapping;
+      &connect;
+</config>
+```
+In this file I only changed the coverageName and coordsys values that match my coverage. The SRS definition needs to exist in the Postgis database with the same srid, otherwise Geoserver will throw an error during configuration.
+
+Then, configure the coveragestore in Geoserver giving it the path to the coveragestore XML file:
+
+![](https://raw.githubusercontent.com/alexander-petkov/wfas/master/random%20files/Screenshot%20from%202019-11-26%2011-48-04.png)
+
+**Helpful materials during this phase:**
+
+1. Geoserver's documentation: [Storing a coverage in a JDBC database](https://docs.geoserver.org/latest/en/user/tutorials/imagemosaic-jdbc/imagemosaic-jdbc_tutorial.html)
+
+2. [Postgis raster workshop material on Github](https://github.com/lcalisto/workshop-postgis-raster/blob/master/doc/geoserver.md) 
+
+3. From the Geotools documentation: [Postgis Raster Plug in](https://docs.geotools.org/latest/userguide/library/coverage/pgraster.html)
 ## Configuring a coverage layer from a Postgis-backed Coveragestore.

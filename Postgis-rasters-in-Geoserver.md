@@ -149,7 +149,9 @@ Then, configure the coveragestore in Geoserver giving it the path to the coverag
 
 2. [Postgis raster workshop material on Github](https://github.com/lcalisto/workshop-postgis-raster/blob/master/doc/geoserver.md) 
 
-3. From the Geotools documentation: [Postgis Raster Plug in](https://docs.geotools.org/latest/userguide/library/coverage/pgraster.html)
+3. Geotools documentation: [Postgis Raster Plug in](https://docs.geotools.org/latest/userguide/library/coverage/pgraster.html)
+
+4. Geotools documentation: [Image Mosaic JDBC](https://docs.geotools.org/latest/userguide/library/coverage/jdbc/index.html#im-jdbc)
 
 ## Configuring a coverage layer from a Postgis-backed Coveragestore.
 
@@ -180,4 +182,8 @@ values(45558, 'sr-org',45558,'+proj=lcc +lat_1=25 +lat_2=25 +lat_0=25 +lon_0=-95
 UNIT["Degree",0.017453292519943295]],PROJECTION["Lambert_Conformal_Conic"],PARAMETER["standard_parallel_1",25],
 PARAMETER["standard_parallel_2",25],PARAMETER["latitude_of_origin",25],PARAMETER["central_meridian",-95],PARAMETER["false_easting",0],PARAMETER["false_northing",0],UNIT["Meter",1]]');
 ```
- 
+Helpful links during troubleshooting:
+
+1. Postgis documentation: [Enabling PostGIS raster drivers and out-of-db raster support](http://postgis.net/2015/05/02/tip_enable_raster_drivers/)
+
+2. Newer link from the Postgis docs: [postgis.gdal_enabled_drivers](http://postgis.net/docs/manual-dev/postgis_gdal_enabled_drivers.html) 

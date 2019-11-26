@@ -150,4 +150,34 @@ Then, configure the coveragestore in Geoserver giving it the path to the coverag
 2. [Postgis raster workshop material on Github](https://github.com/lcalisto/workshop-postgis-raster/blob/master/doc/geoserver.md) 
 
 3. From the Geotools documentation: [Postgis Raster Plug in](https://docs.geotools.org/latest/userguide/library/coverage/pgraster.html)
+
 ## Configuring a coverage layer from a Postgis-backed Coveragestore.
+
+I did run into a few issues during this phase, and I will document them here. 
+
+1. `During layer (coverage) configuration, I encountered the following error:
+
+`ERROR:  rt_raster_to_gdal: Could not load the output GDAL driver`
+
+This is from the postgres log, but it showed in the stacktrace from the JVM. Once I found it in the postgresql log, I knew it had to be a postgres/postgis issue. Turns out all raster drivers are disabled by default. 
+
+Enable with:
+
+```sql
+ALTER DATABASE mygisdb SET postgis.gdal_enabled_drivers TO 'GTiff PNG JPEG';
+```
+This will enable these drivers every time a connection to the database is open. Otherwise, just with **SET** the error will reappear again later. 
+
+2. I didn't have the coveragename attribute set correctly in the mapping.pgraster.xml.inc file. Instead of the column name in the MOSAIC table, I gave it the name of the coverage. 
+
+3. I didn't have the projection definition in the spatial_ref_sys table. Crafting an INSERT statement and storing the projection definition in the spatial_ref_sys table solved that:
+
+```sql
+insert into spatial_ref_sys(srid, auth_name, auth_srid, proj4text, srtext) 
+values(45558, 'sr-org',45558,'+proj=lcc +lat_1=25 +lat_2=25 +lat_0=25 +lon_0=-95 +x_0=0 +y_0=0 
++a=6371200 +b=6371200 +units=m +no_defs',
+'PROJCS["Lambert_Conformal_Conic",GEOGCS["GCS_unnamed ellipse",DATUM["D_unknown",SPHEROID["Unknown",6371200,0]],PRIMEM["Greenwich",0],
+UNIT["Degree",0.017453292519943295]],PROJECTION["Lambert_Conformal_Conic"],PARAMETER["standard_parallel_1",25],
+PARAMETER["standard_parallel_2",25],PARAMETER["latitude_of_origin",25],PARAMETER["central_meridian",-95],PARAMETER["false_easting",0],PARAMETER["false_northing",0],UNIT["Meter",1]]');
+```
+ 

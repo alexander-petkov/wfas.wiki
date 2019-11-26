@@ -4,7 +4,7 @@ This page contains my notes on how I stored rasters in Postgis, and configured t
 
 ## Storing rasters in Postgis:
 
-I used the **raster2pgsql** utility. On  Ubuntu, it is a part of the postgis package:
+I used the **raster2pgsql** utility fro conversion into Postgis raster fromat. On  Ubuntu, it is a part of the postgis package:
 
 `raster2pgsql -I -F -C -t 128x128 -d -l 2,4,8,16,32,64,128 raster1.tif raster2.tif raster3.tif ... public.tablename >test.sql` 
 

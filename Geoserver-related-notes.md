@@ -13,3 +13,7 @@ where coveragestore.xml content is:
   <url>/mnt/cephfs/wfas/data/ndfd/VP.004-007/ds.rhm.bin</url>
 </coverageStore>
 ```
+## Animating Geoserver output:
+
+Geosolutions guide on animating Geoserver data:
+https://www.geosolutionsgroup.com/blog/animate-your-maps-with-geoserver-animator-tool/

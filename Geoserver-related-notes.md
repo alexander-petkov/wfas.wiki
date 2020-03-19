@@ -16,4 +16,9 @@ where coveragestore.xml content is:
 ## Animating Geoserver output:
 
 Geosolutions guide on animating Geoserver data:
+
 https://www.geosolutionsgroup.com/blog/animate-your-maps-with-geoserver-animator-tool/
+
+Geoserver documentation:
+
+https://docs.geoserver.org/latest/en/user/tutorials/animreflector.html

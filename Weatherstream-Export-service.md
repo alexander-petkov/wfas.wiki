@@ -18,10 +18,12 @@ Gridded weather data is currently provided for the Continental US.
 
 This service can be accessed from [aws.wfas.net/geoserver/web](http://aws.wfas.net/geoserver/web/)
 1. Go to the [WPS Request Bulder](http://aws.wfas.net/geoserver/web/wicket/bookmarkable/org.geoserver.wps.web.WPSRequestBuilder) page.
-2. Choose gs:WeatherStream from the dropdown list. 
+2. Choose gs:WeatherStream from the dropdown list:
+[[images/Screenshot from 2020-05-04 14-56-57.png]]
 
-3. Enter desired longitude and latitude coordinates, true for English units if desired, and the name of the dataset--rtma, ndfd, gfs, or all for all three. 
+3. Enter desired longitude and latitude coordinates, true for English units if desired, and the name of the dataset--rtma, ndfd, gfs, or all for all three datasets. 
 
+[[images/Screenshot from 2020-05-04 15-03-48.png]]
 The geographic coordinates are presumed to be within the extent for the lower 48 US. If not, the process will terminate. 
 
 The CSV output will be formatted in the Weatherstream format for Flammap/Farsite. 
@@ -73,3 +75,7 @@ With the above example saved to a file (for example test.xml), the following POS
 ```
 curl -q -v -XPOST -H "Content-type: xml" -d @test.xml "http://aws.wfas.net/geoserver/wps?request=Execute&service=WPS&version=1.0.0">output.wxs
 ```
+
+Example output:
+
+[[images/Screenshot from 2020-05-04 14-28-07.png]]

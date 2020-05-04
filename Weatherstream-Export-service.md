@@ -8,3 +8,68 @@ Weather data is extracted from [RTMA](https://nomads.ncep.noaa.gov/txt_descripti
 
 ### Spatial resolution
 RTMA and NDFD provide data at 2500m pixel resolution, while GFS pixels represent 0.25 deg area
+
+### Spatial extent
+Gridded weather data is currently provided for the Continental US. 
+
+## Usage 
+
+### Web interface
+
+This service can be accessed from [aws.wfas.net/geoserver/web](http://aws.wfas.net/geoserver/web/)
+1. Go to the [WPS Request Bulder](http://aws.wfas.net/geoserver/web/wicket/bookmarkable/org.geoserver.wps.web.WPSRequestBuilder) page.
+2. Choose gs:WeatherStream from the dropdown list. 
+
+3. Enter desired longitude and latitude coordinates, true for English units if desired, and the name of the dataset--rtma, ndfd, gfs, or all for all three. 
+
+The geographic coordinates are presumed to be within the extent for the lower 48 US. If not, the process will terminate. 
+
+The CSV output will be formatted in the Weatherstream format for Flammap/Farsite. 
+
+### Command line. 
+
+It is possible to execute a command line POST request. This is very convenient for automated requests where the results can be used as part of a processing chain. 
+
+The request should be in the form of XML formatted, OGC compliant Web Processing Service request. 
+For example:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?><wps:Execute version="1.0.0" service="WPS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.opengis.net/wps/1.0.0" xmlns:wfs="http://www.opengis.net/wfs" xmlns:wps="http://www.opengis.net/wps/1.0.0" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:gml="http://www.opengis.net/gml" xmlns:ogc="http://www.opengis.net/ogc" xmlns:wcs="http://www.opengis.net/wcs/1.1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsAll.xsd">
+  <ows:Identifier>gs:WeatherStream</ows:Identifier>
+  <wps:DataInputs>
+    <wps:Input>
+      <ows:Identifier>Longitude</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>-114</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>Latitude</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>45</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>English units</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>true</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>Archive</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>all</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+  </wps:DataInputs>
+  <wps:ResponseForm>
+    <wps:RawDataOutput mimeType="application/octet-stream">
+      <ows:Identifier>output</ows:Identifier>
+    </wps:RawDataOutput>
+  </wps:ResponseForm>
+</wps:Execute>
+```
+With the above example saved to a file (for example test.xml), the following POST request can be executed with curl:
+```
+curl -q -v -XPOST -H "Content-type: xml" -d @test.xml "http://aws.wfas.net/geoserver/wps?request=Execute&service=WPS&version=1.0.0">output.wxs
+```

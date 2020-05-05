@@ -28,4 +28,63 @@ The raster bands, as required by Flammap/Farsite are as follows:
 
 ### Web interface
 
+This service can be accessed from [aws.wfas.net/geoserver/web](http://aws.wfas.net/geoserver/web/)
+1. Go to the [WPS Request Bulder](http://aws.wfas.net/geoserver/web/wicket/bookmarkable/org.geoserver.wps.web.WPSRequestBuilder) page.
+2. Choose gs:LandscapeExport from the drop-down list:
+3. Enter your desired parameters. Fields denoted with * are mandatory.
+* Longitude and latitude coordinates--if the entered coordinates do not fall within the Continental US, Alaska or Hawaii. the process will terminate.
+* Landfire version--currently LF105 (for version 1.0.5) through LF140 (for version 1.4.0). Default value is LF140.
+* Output resolution:  minimum value 0.1 (10 times coarser resolution), maximum=1 (original resolution). Default value is 1.
+
+To generate a 8-band Landscape raster, click "Execute process". "Generate XML from process inputs/outputs" creates an XML document, useful for command line requests.   
+
 ### Command line
+Below is a sample XML-formatted document with sample inputs. This can be saved to a file and used in a POST request from the command line, which is very useful in automated scenarios. 
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?><wps:Execute version="1.0.0" service="WPS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.opengis.net/wps/1.0.0" xmlns:wfs="http://www.opengis.net/wfs" xmlns:wps="http://www.opengis.net/wps/1.0.0" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:gml="http://www.opengis.net/gml" xmlns:ogc="http://www.opengis.net/ogc" xmlns:wcs="http://www.opengis.net/wcs/1.1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsAll.xsd">
+  <ows:Identifier>gs:LandscapeExport</ows:Identifier>
+  <wps:DataInputs>
+    <wps:Input>
+      <ows:Identifier>Longitude</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>-114</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>Latitude</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>45</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>version</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>LF140</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>Scale Factor</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>1</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>Extent</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>5</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+  </wps:DataInputs>
+  <wps:ResponseForm>
+    <wps:RawDataOutput mimeType="image/tiff">
+      <ows:Identifier>output</ows:Identifier>
+    </wps:RawDataOutput>
+  </wps:ResponseForm>
+</wps:Execute>
+```
+With the XML content saved to a file (for example, landscape.xml), a command line POST request can be constructed to extract a 8-band Landscape file in Geotiff format. Here is an example with using curl:
+
+```bash
+curl -q -v -XPOST -H "Content-type: xml" -d @landscape.xml "http://aws.wfas.net/geoserver/wps?request=Execute&service=WPS&version=1.0.0" -o output.tiff
+```

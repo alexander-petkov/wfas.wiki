@@ -31,13 +31,17 @@ The raster bands, as required by Flammap/Farsite are as follows:
 This service can be accessed from [aws.wfas.net/geoserver/web](http://aws.wfas.net/geoserver/web/)
 1. Go to the [WPS Request Bulder](http://aws.wfas.net/geoserver/web/wicket/bookmarkable/org.geoserver.wps.web.WPSRequestBuilder) page.
 2. Choose gs:LandscapeExport from the drop-down list:
+[[images/Screenshot from 2020-05-05 09-56-50.png]]
 3. Enter your desired parameters. Fields denoted with * are mandatory.
 * Longitude and latitude coordinates--if the entered coordinates do not fall within the Continental US, Alaska or Hawaii. the process will terminate.
 * Landfire version--currently LF105 (for version 1.0.5) through LF140 (for version 1.4.0). Default value is LF140.
 * Output resolution:  minimum value 0.1 (10 times coarser resolution), maximum=1 (original resolution). Default value is 1.
 
-To generate a 8-band Landscape raster, click "Execute process". "Generate XML from process inputs/outputs" creates an XML document, useful for command line requests.   
+A screen capture with example inputs:
+[[images/Screenshot from 2020-05-05 09-59-12.png]]
 
+To generate a 8-band Landscape raster, click "Execute process". "Generate XML from process inputs/outputs" creates an XML document, useful for command line requests.  
+ 
 ### Command line
 Below is a sample XML-formatted document with sample inputs. This can be saved to a file and used in a POST request from the command line, which is very useful in automated scenarios. 
 
@@ -88,3 +92,6 @@ With the XML content saved to a file (for example, landscape.xml), a command lin
 ```bash
 curl -q -v -XPOST -H "Content-type: xml" -d @landscape.xml "http://aws.wfas.net/geoserver/wps?request=Execute&service=WPS&version=1.0.0" -o output.tiff
 ```
+
+The result is an 8-band Landscape Geotiff, suitable for Flammap/Farsite
+[[images/Screenshot from 2020-04-15 15-37-38.png]]

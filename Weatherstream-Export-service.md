@@ -37,24 +37,25 @@ The CSV output will be formatted in the Weatherstream format for Flammap/Farsite
 It is possible to execute a command line POST request. This is very convenient for automated requests where the results can be used as part of a processing chain. 
 
 The request should be in the form of XML formatted, OGC compliant Web Processing Service request. 
-For example:
+Only the **Longitude** and **Latitude** inputs are mandatory, the others are optional and can be omitted.
+XML example:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?><wps:Execute version="1.0.0" service="WPS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.opengis.net/wps/1.0.0" xmlns:wfs="http://www.opengis.net/wfs" xmlns:wps="http://www.opengis.net/wps/1.0.0" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:gml="http://www.opengis.net/gml" xmlns:ogc="http://www.opengis.net/ogc" xmlns:wcs="http://www.opengis.net/wcs/1.1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsAll.xsd">
   <ows:Identifier>gs:WeatherStream</ows:Identifier>
   <wps:DataInputs>
-    **<wps:Input>**
-      **<ows:Identifier>Longitude</ows:Identifier>**
-      **<wps:Data>**
-        **<wps:LiteralData>-114</wps:LiteralData>**
-      **</wps:Data>**
-    **</wps:Input>**
-   ** <wps:Input>**
-      **<ows:Identifier>Latitude</ows:Identifier>**
-      **<wps:Data>**
-        **<wps:LiteralData>45</wps:LiteralData>**
-      **</wps:Data>**
-    **</wps:Input>**
+    <wps:Input>
+      <ows:Identifier>Longitude</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>-114</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>Latitude</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>45</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
     <wps:Input>
       <ows:Identifier>English units</ows:Identifier>
       <wps:Data>

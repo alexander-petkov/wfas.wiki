@@ -94,4 +94,8 @@ curl -q -v -XPOST -H "Content-type: xml" -d @landscape.xml "http://aws.wfas.net/
 ```
 
 The result is an 8-band Landscape Geotiff, suitable for Flammap/Farsite
-[[images/Screenshot from 2020-04-15 15-37-38.png]]
+[[images/Screenshot from 2020-05-05 12-12-45.png]]
+
+The output from the LandscapeExport service imported in Flammap:
+
+[[images/Flammap.png]]

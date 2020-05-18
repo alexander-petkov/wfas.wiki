@@ -4,7 +4,7 @@ This service is designed to export weather data in a WeatherStream (.wxs) format
 The weather stream export is implemented as a [Web Processing Service (WPS)](https://en.wikipedia.org/wiki/Web_Processing_Service) module as part of [Geoserver](http://geoserver.org/)
 
 ## Weather data
-Weather data is extracted from [RTMA](https://nomads.ncep.noaa.gov/txt_descriptions/RTMA_doc.shtml), [NDFD](https://www.ncdc.noaa.gov/data-access/model-data/model-datasets/national-digital-forecast-database-ndfd), and [GFS](https://www.ncdc.noaa.gov/data-access/model-data/model-datasets/global-forcast-system-gfs) gridded datasets covering the Continental US.  The RTMA dataset represents weather observations over the last 10 days, and  the NDFD ns GFS datasets are weather forecasts. 
+Weather data is extracted from [RTMA](https://nomads.ncep.noaa.gov/txt_descriptions/RTMA_doc.shtml), [NDFD](https://www.ncdc.noaa.gov/data-access/model-data/model-datasets/national-digital-forecast-database-ndfd), and [GFS](https://www.ncdc.noaa.gov/data-access/model-data/model-datasets/global-forcast-system-gfs) gridded datasets covering the Continental US.  The RTMA dataset represents weather observations over the last 10 days, and  the NDFD and GFS datasets are weather forecasts. 
 
 ### Spatial resolution
 RTMA and NDFD provide data at 2500m pixel resolution, while GFS pixels represent 0.25 deg area
@@ -21,7 +21,12 @@ This service can be accessed from [aws.wfas.net/geoserver/web](http://aws.wfas.n
 2. Choose gs:WeatherStream from the dropdown list:
 [[images/Screenshot from 2020-05-04 14-56-57.png]]
 
-3. Enter desired longitude and latitude coordinates, true for English units if desired, and the name of the dataset--rtma, ndfd, gfs, or all for all three datasets. 
+3. User inputs:
+ * Enter desired longitude and latitude coordinates (mandatory). 
+ * Optional--true or false if English units are desired. Default is true.
+ * Optional--the name of the dataset: rtma, ndfd, gfs, or all. Default is **all** for all three datasets. 
+ * Optional--start date in 'yyyy-mm-dd' or 'yyyy-mm-dd HH:MM:SS' format. Time zone is assigned based on the input coordinates. 
+ * Optional--end date in 'yyyy-mm-dd' or 'yyyy-mm-dd HH:MM:SS' format. Time zone is assigned based on the input coordinates. 
 
 [[images/Screenshot from 2020-05-04 15-03-48.png]]
 The geographic coordinates are presumed to be within the extent for the lower 48 US. If not, the process will terminate. 

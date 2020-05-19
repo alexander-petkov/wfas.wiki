@@ -22,14 +22,13 @@ This service can be accessed from [aws.wfas.net/geoserver/web](http://aws.wfas.n
 [[images/Screenshot from 2020-05-04 14-56-57.png]]
 
 3. User inputs:
- * Enter desired longitude and latitude coordinates (mandatory). 
+ * Enter desired longitude and latitude coordinates (mandatory). The geographic coordinates are presumed to be within the extent for the lower 48 US. If not, the process will terminate. 
  * Optional--true or false if English units are desired. Default is true.
  * Optional--the name of the dataset: rtma, ndfd, gfs, or all. Default is **all** for all three datasets. 
  * Optional--start date in 'yyyy-mm-dd' or 'yyyy-mm-dd HH:MM:SS' format. Time zone is assigned based on the input coordinates. 
  * Optional--end date in 'yyyy-mm-dd' or 'yyyy-mm-dd HH:MM:SS' format. Time zone is assigned based on the input coordinates. 
 
-[[images/Screenshot from 2020-05-04 15-03-48.png]]
-The geographic coordinates are presumed to be within the extent for the lower 48 US. If not, the process will terminate. 
+[[images/Screenshot from 2020-05-18 09-56-30.png]]
 
 The CSV output will be formatted in the Weatherstream format for Flammap/Farsite. 
 
@@ -38,7 +37,8 @@ The CSV output will be formatted in the Weatherstream format for Flammap/Farsite
 It is possible to execute a command line POST request. This is very convenient for automated requests where the results can be used as part of a processing chain. 
 
 The request should be in the form of XML formatted, OGC compliant Web Processing Service request. 
-For example:
+Only the **Longitude** and **Latitude** inputs are mandatory, the others are optional and can be omitted.
+XML example:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?><wps:Execute version="1.0.0" service="WPS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.opengis.net/wps/1.0.0" xmlns:wfs="http://www.opengis.net/wfs" xmlns:wps="http://www.opengis.net/wps/1.0.0" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:gml="http://www.opengis.net/gml" xmlns:ogc="http://www.opengis.net/ogc" xmlns:wcs="http://www.opengis.net/wcs/1.1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsAll.xsd">
@@ -66,6 +66,18 @@ For example:
       <ows:Identifier>Archive</ows:Identifier>
       <wps:Data>
         <wps:LiteralData>all</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>Start date</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>2020-05-18</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>End date</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>2020-05-20 10:00:00</wps:LiteralData>
       </wps:Data>
     </wps:Input>
   </wps:DataInputs>

@@ -40,8 +40,7 @@ It is possible to extract weather data by using a HTTP Get request, either via a
 
 Below is an example of such a request using curl, where the extracted data is saved to file **result.csv**. Note that only the **Longitude** and **Latitude** parameters are mandatory, others are optional: 
 
-```
-/bin/bash
+```bash
 curl "http://aws.wfas.net/geoserver/ows?service=WPS
      &version=1.0.0
      &request=execute

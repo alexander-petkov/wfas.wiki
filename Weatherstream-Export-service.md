@@ -36,12 +36,18 @@ The CSV output will be formatted in the Weatherstream format for Flammap/Farsite
 
 ### HTTP Get
 
+It is possible to extract weather data by using a HTTP Get request, either via a browser, or a command line utility such as curl or wget (useful for scripted requests). The input parameters are provided as key/value pairs as part of the URL. The symbols '+' or '%20' are used to encode spaces in parameter names and values. 
+
+Below is an example of such a request. Note that only the **Longitude** and **Latitude** parameters are mandatory, others are optional: 
+
 ```
 http://aws.wfas.net/geoserver/ows?service=WPS
      &version=1.0.0
      &request=execute
      &identifier=gs:WeatherStream
-     &DataInputs=Longitude=-114;Latitude=45;Archive=ndfd
+     &DataInputs=Longitude=-114;Latitude=45;Archive=ndfd;
+     Start+date=2020-05-20+03:00:00;
+     End+date=2020-05-21+10:00:00
      &RawDataOutput=output
 ```
 

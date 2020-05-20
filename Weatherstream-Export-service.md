@@ -53,7 +53,7 @@ curl "http://aws.wfas.net/geoserver/ows?service=WPS
      &RawDataOutput=output" -o result.csv
 ```
 
-### HTTP Post. 
+### HTTP Post 
 
 It is possible to execute a command line POST request. This is very convenient for automated requests where the results can be used as part of a processing chain. 
 

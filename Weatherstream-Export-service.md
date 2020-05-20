@@ -46,6 +46,7 @@ http://aws.wfas.net/geoserver/ows?service=WPS
      &request=execute
      &identifier=gs:WeatherStream
      &DataInputs=Longitude=-114;Latitude=45;Archive=ndfd;
+     English+units=true;
      Start+date=2020-05-20+03:00:00;
      End+date=2020-05-21+10:00:00
      &RawDataOutput=output

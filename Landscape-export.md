@@ -44,6 +44,16 @@ To generate a 8-band Landscape raster, click "Execute process". "Generate XML fr
 
 ### HTTP Get
 
+```bash
+curl "http://aws.wfas.net/geoserver/ows?service=WPS&version=1.0.0
+             &request=execute
+             &identifier=gs:LandscapeExport
+             &DataInputs=Longitude=-114;Latitude=45;
+             version=LF140;
+             Scale+Factor=1;
+             Extent=5
+             &RawDataOutput=output" -o landscape.tiff
+```
 
 ### HTTP Post
 Below is a sample XML-formatted document with sample inputs. This can be saved to a file and used in a POST request from the command line, which is very useful in automated scenarios. 

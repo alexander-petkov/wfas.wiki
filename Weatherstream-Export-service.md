@@ -34,6 +34,17 @@ This service can be accessed from [aws.wfas.net/geoserver/web](http://aws.wfas.n
 
 The CSV output will be formatted in the Weatherstream format for Flammap/Farsite. 
 
+### HTTP Get
+
+```
+http://aws.wfas.net/geoserver/ows?service=WPS
+     &version=1.0.0
+     &request=execute
+     &identifier=gs:WeatherStream
+     &DataInputs=Longitude=-114;Latitude=45;Archive=ndfd
+     &RawDataOutput=output
+```
+
 ### Command line. 
 
 It is possible to execute a command line POST request. This is very convenient for automated requests where the results can be used as part of a processing chain. 

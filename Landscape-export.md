@@ -44,6 +44,10 @@ To generate a 8-band Landscape raster, click "Execute process". "Generate XML fr
 
 ### HTTP Get
 
+It is possible to extract weather data by using a HTTP Get request, either via a browser, or a command line utility such as curl or wget (useful for scripted requests). The input parameters are provided as key/value pairs as part of the URL, and separated by a semicolon (;). The symbols '+' or '%20' are used to encode spaces in parameter names and values. 
+
+Below is an example of such a request using curl, where the extracted data is saved to **landscape.tiff**. Note that only the **Longitude** and **Latitude** parameters are mandatory, others are optional:
+
 ```bash
 curl "http://aws.wfas.net/geoserver/ows?service=WPS&version=1.0.0
              &request=execute

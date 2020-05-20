@@ -41,8 +41,11 @@ A screen capture with example inputs:
 [[images/Screenshot from 2020-05-05 09-59-12.png]]
 
 To generate a 8-band Landscape raster, click "Execute process". "Generate XML from process inputs/outputs" creates an XML document, useful for command line requests.  
- 
-### Command line
+
+### HTTP Get
+
+
+### HTTP Post
 Below is a sample XML-formatted document with sample inputs. This can be saved to a file and used in a POST request from the command line, which is very useful in automated scenarios. 
 
 ```xml

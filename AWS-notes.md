@@ -1,4 +1,5 @@
-## This page will contain notes specific to deploying a Geoserver docker-based cluster on Amazon Web Services (AWS). 
+## Summary
+This page will contain notes specific to deploying a Geoserver docker-based cluster on Amazon Web Services (AWS). 
 
 ## Storage options: EBS vs EFS
 

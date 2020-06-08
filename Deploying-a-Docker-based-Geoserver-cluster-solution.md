@@ -71,7 +71,7 @@ Following a successful build, these iamges should now be listed with `sudo docke
 ![](https://raw.githubusercontent.com/alexander-petkov/wfas/master/random%20files/Screenshot%20from%202019-06-03%2004-48-12.png)
 
 6. Clustering configuration:
-   Inspect configuration of the cluster.properties file. From [this thread](https://gis.stackexchange.com/questions/154609/geoserver-clustering): the option "Slave connection" in the "Cluster configuration" panel should be set to "enabled". It is important to note that "Slave connection" corresponds to "connection=enabled" in cluster.properties. The "URL of the broker to connect" field (on the very top) should be set to the broker:`tcp://broker:61666` 
+   Inspect configuration of the cluster.properties file. From [this thread](https://gis.stackexchange.com/questions/154609/geoserver-clustering): the option "Slave connection" in the "Cluster configuration" panel should be set to "enabled". It is important to note that "Slave connection" corresponds to "connection=enabled" in cluster.properties. The "URL of the broker to connect" field (on the very top) should be set to the broker:`tcp://broker:61666`, where **broker**  is the name of the service where the activemq appication is running. 
   This had me stumped for days. Working options in the cluster.properties file:
 
 * in cluster/master:

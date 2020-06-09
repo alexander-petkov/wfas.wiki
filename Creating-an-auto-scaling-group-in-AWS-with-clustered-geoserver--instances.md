@@ -50,3 +50,77 @@ Tutorials on running commands upon termination:
 
 * [Using Auto Scaling lifecycle hooks, Lambda, and EC2 Run Command](https://github.com/aws-samples/aws-lambda-lifecycle-hooks-function)
 * [Run code before terminating an EC2 Auto Scaling instance](https://aws.amazon.com/blogs/infrastructure-and-automation/run-code-before-terminating-an-ec2-auto-scaling-instance/)
+
+Steps taken:
+1. Create an SNS Topic (WFASInstanceTerminationTopic)
+--topic arn: arn:aws:sns:us-west-2:492864949254:WFASInstanceTerminationTopic
+TODO: How to delete subscriptions?
+
+2. Create IAM roles for instance and lambda function.
+
+--create policy: apetkov_EC2AutoScaleWithSNSPolicy
+--create the EC2 Instance Role: apetkov-EnablesEC2ToAccessSystemsManagerRole
+--create the IAM Role for AWS Lambda function: 
+--create/edit the lifecycle hook in the autoscale group: act-on-terminate
+--create a document using the system manager console: act-on-terminate-document
+* The system Manager Console address:
+https://us-west-2.console.aws.amazon.com/systems-manager/home?region=us-west-2#
+ Go to Shared Resources/Documents, then "Create Command or Session":
+```
+{
+  "schemaVersion": "2.2",
+  "description": "Command Document Example JSON Template",
+  "parameters": {
+    "Message": {
+      "type": "String",
+      "description": "Example",
+      "default": "Hello World"
+    }
+  },
+  "mainSteps": [
+    {
+      "action": "aws:runShellScript",
+      "name": "executeOnTerminate",
+      "inputs": {
+        "timeoutSeconds": "60",
+        "runCommand": [
+          "#!/bin/bash ",
+          "INSTANCE=`uname -n|cut -d '.' -f 1`",
+          "sudo docker service rm geoserver-${INSTANCE}",
+          "sudo docker node demote `sudo docker node inspect self --pretty|head -n 1|cut -f 4`",
+          "sudo docker swarm leave",
+          "sudo umount /mnt/cephfs"
+        ]
+      }
+    }
+  ]
+}
+```
+
+I think I need to modify the commands to template below, and put all commands in the default section:
+
+```
+{
+  "schemaVersion": "2.2",
+  "description": "aws:runShellScript",
+  "parameters": {
+    "commands": {
+      "type": "String",
+      "description": "(Required) The commands to run or the path to an existing script on the instance.",
+      "default": "echo Hello World"
+    }
+  },
+  "mainSteps": [
+    {
+      "action": "aws:runShellScript",
+      "name": "runShellScript",
+      "inputs": {
+        "timeoutSeconds": "60",
+        "runCommand": [
+          "{{ commands }}"
+        ]
+      }
+    }
+  ]
+}
+```

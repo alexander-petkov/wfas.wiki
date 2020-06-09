@@ -59,10 +59,15 @@ TODO: How to delete subscriptions?
 2. Create IAM roles for instance and lambda function.
 
 --create policy: apetkov_EC2AutoScaleWithSNSPolicy
+
 --create the EC2 Instance Role: apetkov-EnablesEC2ToAccessSystemsManagerRole
+
 --create the IAM Role for AWS Lambda function: 
+
 --create/edit the lifecycle hook in the autoscale group: act-on-terminate
+
 --create a document using the system manager console: act-on-terminate-document
+
 * The system Manager Console address:
 https://us-west-2.console.aws.amazon.com/systems-manager/home?region=us-west-2#
  Go to Shared Resources/Documents, then "Create Command or Session":
@@ -124,3 +129,7 @@ I think I need to modify the commands to template below, and put all commands in
   ]
 }
 ```
+
+--create a lambda function: WFASLambdaTerminateFunction
+
+--create a Cloudwatch Event Rule, and attach the Lambda function to it: WFASExecuteOnTerminateRule

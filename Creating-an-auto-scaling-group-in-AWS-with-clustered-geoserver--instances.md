@@ -50,8 +50,9 @@ Tutorials on running commands upon termination:
 
 * [Using Auto Scaling lifecycle hooks, Lambda, and EC2 Run Command](https://github.com/aws-samples/aws-lambda-lifecycle-hooks-function)
 * [Run code before terminating an EC2 Auto Scaling instance](https://aws.amazon.com/blogs/infrastructure-and-automation/run-code-before-terminating-an-ec2-auto-scaling-instance/)
+* [Amazon EC2 Auto Scaling lifecycle hooks...](https://blog.fourninecloud.com/auto-scaling-lifecycle-hooks-to-export-server-logs-when-instance-terminating-58e06d7c0d6a)
 
-Steps taken:
+Steps taken, following the [last guide](https://blog.fourninecloud.com/auto-scaling-lifecycle-hooks-to-export-server-logs-when-instance-terminating-58e06d7c0d6a) in the list above:
 1. Create an SNS Topic (WFASInstanceTerminationTopic)
 --topic arn: arn:aws:sns:us-west-2:492864949254:WFASInstanceTerminationTopic
 TODO: How to delete subscriptions?
@@ -133,3 +134,8 @@ I think I need to modify the commands to template below, and put all commands in
 --create a lambda function: WFASLambdaTerminateFunction
 
 --create a Cloudwatch Event Rule, and attach the Lambda function to it: WFASExecuteOnTerminateRule
+
+Cloudwatch sources:
+
+1. [Configuring CloudWatch Events for Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/rc-cwe.html#rc-cwe-target)
+2. [Running Automation workflows with triggers using CloudWatch Events](https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-cwe-target.html)

@@ -140,3 +140,9 @@ Cloudwatch sources:
 1. [Configuring CloudWatch Events for Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/rc-cwe.html#rc-cwe-target)
 2. [Running Automation workflows with triggers using CloudWatch Events](https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-cwe-target.html)
 3. [Create Alarms to Stop, Terminate, Reboot, or Recover an Instance](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/UsingAlarmActions.html)
+
+Auto-scale links:
+1. [Controlling Which Auto Scaling Instances Terminate During Scale In](https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-instance-termination.html#default-termination-policy)
+
+Run SSM commands:
+1. [Walkthrough: Use the AWS CLI with Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/walkthrough-cli.html)

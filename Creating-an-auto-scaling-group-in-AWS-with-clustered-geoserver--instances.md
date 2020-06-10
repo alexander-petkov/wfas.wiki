@@ -63,7 +63,7 @@ TODO: How to delete subscriptions?
 
 --create the EC2 Instance Role: apetkov-EnablesEC2ToAccessSystemsManagerRole
 
---create the IAM Role for AWS Lambda function: 
+--create the IAM Role for AWS Lambda function: apetkov_AWSLambdaFunctionRole
 
 --create/edit the lifecycle hook in the autoscale group: act-on-terminate
 

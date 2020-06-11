@@ -150,6 +150,9 @@ Run SSM commands:
 1. [Walkthrough: Use the AWS CLI with Run Command](https://docs.aws.amazon.com/systems-manager/latest/userguide/walkthrough-cli.html)
 
 **TODO:**
-1. Attach a load balancer to the auto scaling group. 
-2. Change security policy to include docker ports
-3. Find the best/fastest storage solution for the WFAS volume.
+
+- [x] Attach a load balancer to the auto scaling group. 
+
+- [x] Change security policy to allow docker ports. I also added a port for Postgres
+
+- [ ]  Find the best/fastest storage solution for the WFAS volume.

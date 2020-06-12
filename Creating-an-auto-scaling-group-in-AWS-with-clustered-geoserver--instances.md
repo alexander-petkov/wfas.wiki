@@ -156,3 +156,23 @@ Run SSM commands:
 - [x] Change security policy to allow docker ports. I also added a port for Postgres
 
 - [ ]  Find the best/fastest storage solution for the WFAS volume.
+
+** UPDATE:** I think I will go with a EBS volume which is NFS exported to other clients. Mount command for the template:
+
+```bash
+mount -t nfs -o nfsvers=4,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2 master-addr:/mnt/tmp /mnt/tmp
+```
+Some performance metrics for EBS vs EFS:
+
+Writing test: 1G file over 10 iterations
+for i in `seq 1 10`;do dd if=/dev/zero of=/mnt/tmp/test1.img bs=1G
+count=1 oflag=dsync;done
+EBS: 340 MB/s
+EFS: 102 MB/s
+
+Reading test: drop caches and then read 1G file:
+echo 3 | sudo tee /proc/sys/vm/drop_caches
+time dd if=/mnt/tmp/test1.img of=/dev/null bs=8k
+
+EBS: 622 MB/s
+EFS: 108 MB/s

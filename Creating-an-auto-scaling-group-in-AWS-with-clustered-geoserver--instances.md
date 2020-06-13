@@ -170,7 +170,6 @@ for i in `seq 1 10`;do dd if=/dev/zero of=/mnt/tmp/test1.img bs=1G
 count=1 oflag=dsync;done
 ```
 EBS: 340 MB/s
-
 EFS: 102 MB/s
 
 Reading test: drop caches and then read 1G file:
@@ -179,5 +178,4 @@ echo 3 | sudo tee /proc/sys/vm/drop_caches
 time dd if=/mnt/tmp/test1.img of=/dev/null bs=8k
 ```
 EBS: 622 MB/s
-
 EFS: 108 MB/s

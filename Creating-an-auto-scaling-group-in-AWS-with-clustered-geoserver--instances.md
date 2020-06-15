@@ -155,7 +155,15 @@ Run SSM commands:
 
 - [x] Change security policy to allow docker ports. I also added a port for Postgres
 
-- [ ]  Find the best/fastest storage solution for the WFAS volume.
+- [ ] Find the best/fastest storage solution for the WFAS volume.
+
+- [ ] Update launch template for volume share. 
+
+- [ ] Change instance type to c5a.2xlarge $0.308 per hour).
+
+- [ ] Remove EFS volume.
+
+- [ ] Build alpine-based Geoserver Docker container.
 
 ** UPDATE:** I think I will go with a EBS volume which is NFS exported to other clients. Mount command for the template:
 

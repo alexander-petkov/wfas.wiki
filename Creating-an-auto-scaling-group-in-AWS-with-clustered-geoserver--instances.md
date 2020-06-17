@@ -155,11 +155,11 @@ Run SSM commands:
 
 - [x] Change security policy to allow docker ports. I also added a port for Postgres
 
-- [ ] Find the best/fastest storage solution for the WFAS volume.
+- [x] Find the best/fastest storage solution for the WFAS volume. **UPDATE**: for now settled on EBS volume shared via NFS
 
-- [ ] Update launch template for volume share. 
+- [x] Update launch template for volume share. 
 
-- [ ] Change instance type to c5a.2xlarge $0.308 per hour).
+- [x] Change instance type to c5a.2xlarge $0.308 per hour).
 
 - [ ] Remove EFS volume.
 

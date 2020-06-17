@@ -161,7 +161,7 @@ Run SSM commands:
 
 - [x] Change instance type to c5a.2xlarge $0.308 per hour).
 
-- [ ] Remove EFS volume.
+- [x] Remove EFS volume.
 
 - [ ] Build alpine-based Geoserver Docker container.
 

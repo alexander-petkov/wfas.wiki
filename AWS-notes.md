@@ -39,8 +39,11 @@ https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html
 This can be done once, when building the tomcat image. Here test.wfas.net is the subdomain registered on Rackspace for the load balancer. 
 
 2. The target group should have port the exposed Tomcat port as a registered target:
-(include image)
+
+[[images/Screenshot from 2020-08-10 13-49-20.png]]
 
 3. Load balancer--I configured an application load balancer to redirect port 80 to port 443. Then I added a listener for port 443 to forward to the target group of geoserver instances. Also, I picked the IAM certificate that I imported for wfas.net
 
-Everything now should be over https, including images. 
+Everything now should be over https, including images:
+
+[[images/Screenshot from 2020-08-10 14-09-01.png]]

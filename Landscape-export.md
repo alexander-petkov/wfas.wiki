@@ -41,8 +41,25 @@ A screen capture with example inputs:
 [[images/Screenshot from 2020-05-05 09-59-12.png]]
 
 To generate a 8-band Landscape raster, click "Execute process". "Generate XML from process inputs/outputs" creates an XML document, useful for command line requests.  
- 
-### Command line
+
+### HTTP Get
+
+It is possible to extract weather data by using a HTTP Get request, either via a browser, or a command line utility such as curl or wget (useful for scripted requests). The input parameters are provided as key/value pairs as part of the URL, and separated by a semicolon (;). The symbols '+' or '%20' are used to encode spaces in parameter names and values. 
+
+Below is an example of such a request using curl, where the extracted data is saved to **landscape.tif**. Note that only the **Longitude** and **Latitude** parameters are mandatory, others are optional:
+
+```bash
+curl "http://aws.wfas.net/geoserver/ows?service=WPS&version=1.0.0
+             &request=execute
+             &identifier=gs:LandscapeExport
+             &DataInputs=Longitude=-114;Latitude=45;
+             version=LF140;
+             Scale+Factor=1;
+             Extent=5
+             &RawDataOutput=output" -o landscape.tif
+```
+
+### HTTP Post
 Below is a sample XML-formatted document with sample inputs. This can be saved to a file and used in a POST request from the command line, which is very useful in automated scenarios. 
 
 ```xml

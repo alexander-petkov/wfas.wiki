@@ -70,6 +70,54 @@ Following a successful build, these iamges should now be listed with `sudo docke
 
 ![](https://raw.githubusercontent.com/alexander-petkov/wfas/master/random%20files/Screenshot%20from%202019-06-03%2004-48-12.png)
 
+6. Clustering configuration:
+   Inspect configuration of the cluster.properties file. From [this thread](https://gis.stackexchange.com/questions/154609/geoserver-clustering): the option "Slave connection" in the "Cluster configuration" panel should be set to "enabled". It is important to note that "Slave connection" corresponds to "connection=enabled" in cluster.properties. The "URL of the broker to connect" field (on the very top) should be set to the broker:`tcp://broker:61666`, where **broker**  is the name of the service where the activemq appication is running. 
+  This had me stumped for days. Working options in the cluster.properties file:
+
+* in cluster/master:
+```
+CLUSTER_CONFIG_DIR=/opt/geoserver/data_dir/cluster/master
+instanceName=master
+readOnly=disabled
+brokerURL=tcp\://broker\:61666
+durable=true
+embeddedBroker=disabled
+toggleMaster=true
+connection.retry=10
+xbeanURL=./broker.xml
+embeddedBrokerProperties=embedded-broker.properties
+topicName=VirtualTopic.geoserver
+connection=enabled
+toggleSlave=false
+connection.maxwait=500
+group=geoserver-cluster
+```
+
+* in cluster/slave1:
+
+```
+CLUSTER_CONFIG_DIR=/opt/geoserver/data_dir/cluster/slave1
+instanceName=slave1
+readOnly=enabled
+brokerURL=tcp\://broker\:61666
+durable=true
+embeddedBroker=disabled
+toggleMaster=false
+connection.retry=10
+xbeanURL=./broker.xml
+embeddedBrokerProperties=embedded-broker.properties
+topicName=VirtualTopic.geoserver
+connection=enabled
+toggleSlave=true
+connection.maxwait=500
+group=geoserver-cluster
+```
+
+**TODO:**
+
+* [ ] How to load a common configuration file for slave instances, but have some options customized? 
+For example, _**instanceName**_ for each client. 
+
 ### Materials I used 
 
 * Gabriel Roldan's 2019 FOSS4G presentation on Geoserver clustering (in Spanish):
@@ -101,3 +149,4 @@ HAProxy (in my case, deployed on a separate VM) requires manual config, which is
 Traeffic seems to be the currently widely acceppted and actively developed solution. It is pretty complicated to configure. But, if any services are scaled, it is dynamically reconfigured. Also, I had problems with having a session persist on the Master Geoserver instance. 
 
 dockercloud/haproxy is also capable of dynamic configuration. However, it is not being developed actively anymore.
+

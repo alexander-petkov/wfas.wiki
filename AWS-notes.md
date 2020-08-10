@@ -17,6 +17,16 @@ https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/raid-config.html
 ## Import certificates into ACM:
 https://docs.aws.amazon.com/acm/latest/userguide/import-certificate-prerequisites.html
 
+From AWS CLI:
+
+```
+aws iam upload-server-certificate 
+   --server-certificate-name ExampleCertificate 
+   --certificate-body file://Certificate.pem 
+   --certificate-chain file://CertificateChain.pem 
+   --private-key file://PrivateKey.pem
+```
+
 ## Amazon EBS optimized instances:
 https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html
 

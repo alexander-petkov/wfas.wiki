@@ -19,3 +19,28 @@ https://docs.aws.amazon.com/acm/latest/userguide/import-certificate-prerequisite
 
 ## Amazon EBS optimized instances:
 https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html
+
+
+## Tomcat over https behind an AWS load balancer
+
+1. Modify the config for the 8080 connector in conf/server.xml (see https://willwarren.com/2014/01/27/running-apache-tomcat-with-ssl-behind-amazon-elb/):
+```
+<Connector port="8080" protocol="HTTP/1.1"
+               connectionTimeout="20000"
+               redirectPort="8443"
+               proxyPort="443"
+               scheme="https"
+               secure="true"
+               proxyName="test.wfas.net"
+               URIEncoding="UTF-8" />
+```
+
+
+This can be done once, when building the tomcat image. Here test.wfas.net is the subdomain registered on Rackspace for the load balancer. 
+
+2. The target group should have port the exposed Tomcat port as a registered target:
+(include image)
+
+3. Load balancer--I configured an application load balancer to redirect port 80 to port 443. Then I added a listener for port 443 to forward to the target group of geoserver instances.
+
+Everything now should be over https, including images. 

@@ -29,7 +29,7 @@ The raster bands, as required by Flammap/Farsite are as follows:
 ### Web interface
 
 This service can be accessed from [aws.wfas.net/geoserver/web](http://aws.wfas.net/geoserver/web/)
-1. Go to the [WPS Request Bulder](http://aws.wfas.net/geoserver/web/wicket/bookmarkable/org.geoserver.wps.web.WPSRequestBuilder) page.
+1. Go to the [WPS Request Bulder](https://aws.wfas.net/geoserver/web/wicket/bookmarkable/org.geoserver.wps.web.WPSRequestBuilder) page.
 2. Choose gs:LandscapeExport from the drop-down list:
 [[images/Screenshot from 2020-05-05 09-56-50.png]]
 3. Enter your desired parameters. Fields denoted with * are mandatory.
@@ -49,12 +49,12 @@ It is possible to extract weather data by using a HTTP Get request, either via a
 Below is an example of such a request using curl, where the extracted data is saved to **landscape.tif**. Note that only the **Longitude** and **Latitude** parameters are mandatory, others are optional:
 
 ```bash
-curl "http://aws.wfas.net/geoserver/ows?service=WPS&version=1.0.0
+curl "https://aws.wfas.net/geoserver/ows?service=WPS&version=1.0.0
              &request=execute
              &identifier=gs:LandscapeExport
              &DataInputs=Longitude=-114;Latitude=45;
-             version=LF140;
-             Scale+Factor=1;
+             Version=LF140;
+             Resolution=30;
              Extent=5
              &RawDataOutput=output" -o landscape.tif
 ```
@@ -79,15 +79,15 @@ Below is a sample XML-formatted document with sample inputs. This can be saved t
       </wps:Data>
     </wps:Input>
     <wps:Input>
-      <ows:Identifier>version</ows:Identifier>
+      <ows:Identifier>Version</ows:Identifier>
       <wps:Data>
         <wps:LiteralData>LF140</wps:LiteralData>
       </wps:Data>
     </wps:Input>
     <wps:Input>
-      <ows:Identifier>Scale Factor</ows:Identifier>
+      <ows:Identifier>Resolution</ows:Identifier>
       <wps:Data>
-        <wps:LiteralData>1</wps:LiteralData>
+        <wps:LiteralData>30</wps:LiteralData>
       </wps:Data>
     </wps:Input>
     <wps:Input>

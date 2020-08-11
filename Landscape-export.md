@@ -38,7 +38,7 @@ This service can be accessed from [aws.wfas.net/geoserver/web](http://aws.wfas.n
 * Output resolution:  minimum value 0.1 (10 times coarser resolution), maximum=1 (original resolution). Default value is 1.
 
 A screen capture with example inputs:
-[[images/Screenshot from 2020-05-05 09-59-12.png]]
+[[images/Screenshot from 2020-08-11 13-36-31.png]]
 
 To generate a 8-band Landscape raster, click "Execute process". "Generate XML from process inputs/outputs" creates an XML document, useful for command line requests.  
 

@@ -62,6 +62,9 @@ and you're giving them in lon/lat order.
 Cheers
 Andrea
 ```
+Examples for spatial filtering with WFS Version 2.0.0 and cql filter with lat/lon coordinates:
+
+https://www.linz.govt.nz/data/linz-data-service/guides-and-documentation/wfs-spatial-filtering
 
 A working example before (for readability) and after URL encoding, referencing the local geoserver instance for a GetFeature request:
 

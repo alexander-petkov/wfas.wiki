@@ -49,8 +49,19 @@ The cql filter can be added to the WFS GetFeature request:
 ```
 http://geoserver/wfs?SERVICE=WFS&Version=1.0.0&Request=GetFeature
 &typeName=topp:states
-&cql_filter=INTESECTS(the_geom,POLYGON(-114.049851 46.895869, -114.043593 46.895869, -114.043593 46.891552, -114.049851 46.891552, -114.049851 46.895869))
+&cql_filter=INTERSECTS(the_geom,POLYGON(-114.049851 46.895869, -114.043593 46.895869, -114.043593 46.891552, -114.049851 46.891552, -114.049851 46.895869))
 ``` 
+Edit: turns out that lon/lat or lat/lon coordinate format matters, depending on which WFS version is used.
+Explanation [from the email list](http://osgeo-org.1560.x6.nabble.com/Spatial-CQL-FILTER-not-working-with-WFS-GetFeature-POST-but-attribute-CQL-FILTER-works-fine-td5324766.html#a5325267):
+
+```
+About your request, while I'm not 100% sure, I believe the issue is that WFS 1.1 is expecting coordinates in lat/lon order,
+
+and you're giving them in lon/lat order.
+
+Cheers
+Andrea
+```
 
 A working example before (for readability) and after URL encoding, referencing the local geoserver instance for a GetFeature request:
 

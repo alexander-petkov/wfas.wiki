@@ -51,3 +51,30 @@ http://geoserver/wfs?SERVICE=WFS&Version=1.0.0&Request=GetFeature
 &typeName=topp:states
 &cql_filter=INTESECTS(the_geom,POLYGON(-114.049851 46.895869, -114.043593 46.895869, -114.043593 46.891552, -114.049851 46.891552, -114.049851 46.895869))
 ``` 
+
+A working example before (for readability) and after URL encoding, referencing the local geoserver instance for a GetFeature request:
+
+Before URL encoding:
+```
+http://localhost:8080/geoserver/wps?
+   SERVICE=WPS
+   &REQUEST=Execute
+   &Identifier=gs:Count
+   &DataInputs=features=
+   @xlink:href=http://geoserver/wfs?
+   Version=1.0.0
+   &typeName=topp:states
+   &cql_filter=INTERSECTS(the_geom,POLYGON(-114.049851 46.895869, -114.043593 46.895869, -114.043593 46.891552, -114.049851 46.891552, -114.049851 46.895869))
+   &Rawdataoutput=result=@mimetype=text/csv
+```
+
+After URL encoding:
+```
+http://localhost:8080/geoserver/wps?SERVICE=WPS
+   &REQUEST=Execute
+   &Identifier=gs:Count
+   &DataInputs=features=@xlink:href=http%3A%2F%2Fgeoserver%2Fwfs%3F
+   Version%3D1.0.0
+   %26typeName%3Dtopp%3Astates
+   %26cql_filter%3DINTERSECTS(the_geom%2CPOLYGON((-114.049851%2046.895869%2C%20-114.043593%2046.895869%2C%20-114.043593%2046.891552%2C%20-114.049851%2046.891552%2C%20-114.049851%2046.895869)))
+   &Rawdataoutput=result=@mimetype=text/csv

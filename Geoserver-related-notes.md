@@ -153,9 +153,11 @@ The request also includes a spatial filter--specifying the Polygon geometry for 
 A good article explaining the multitude of possibilities of defining a GML Polygon by Even Rouault, a GDAL developer :
 http://erouault.blogspot.com/2014/04/gml-madness.html
 
+**Chaining requests**
+
 Here is an example with chaining WPS requests, where the <gs:Count> WPS request uses the output of <gs:Clip> as a Subprocess:
 
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <wps:Execute version="1.0.0" service="WPS" 
    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 

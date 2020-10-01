@@ -111,7 +111,7 @@ The WPS Execute request is specified in the form of an XML document. Here is a w
    xmlns:wcs="http://www.opengis.net/wcs/1.1.1" 
    xmlns:xlink="http://www.w3.org/1999/xlink" 
    xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsAll.xsd">
-<ows:Identifier>gs:Query</ows:Identifier>
+<ows:Identifier>gs:Count</ows:Identifier>
 <wps:DataInputs>
   <wps:Input>
     <ows:Identifier>features</ows:Identifier>

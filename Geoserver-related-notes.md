@@ -146,5 +146,6 @@ The WPS Execute request is specified in the form of an XML document. Here is a w
 </wps:ResponseForm>
 </wps:Execute>
 ```
-**Explanation:** An Execute WPS request (gs:Count) is made to an internal GetFeature request via a reference. The source "http://geoserver/wfs" is a synonym for the local geoserver WFS. The request also includes a spatial filter. 
-Specifying the Polygon geometry had to be via the <<gml:exterior>>, instead of the <<gml:outerBoundaryIs>> tag. Also the srsName reference was needed. The tag <<gml:coordinates>> can be used  instead of <<gml:posList>>, but it is apparently deemed deprecated. 
+**Explanation:** An Execute WPS request (gs:Count) is made to an internal GetFeature request via a reference. The source "http://geoserver/wfs" is a synonym for the local geoserver WFS. 
+
+The request also includes a spatial filter--specifying the Polygon geometry for the filter had to be via the <<gml:exterior>>, instead of the <<gml:outerBoundaryIs>> tag on irder for the filter to work. Also the srsName reference was needed. The tag <<gml:coordinates>> can be used  instead of <<gml:posList>>, but it is apparently deemed deprecated. 

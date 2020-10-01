@@ -153,3 +153,61 @@ The request also includes a spatial filter--specifying the Polygon geometry for 
 A good article explaining the multitude of possibilities of defining a GML Polygon by Even Rouault, a GDAL developer :
 http://erouault.blogspot.com/2014/04/gml-madness.html
 
+Here is an example with chaining WPS requests, where the <gs:Count> WPS request uses the output of <gs:Clip> as a Subprocess:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<wps:Execute version="1.0.0" service="WPS" 
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+   xmlns="http://www.opengis.net/wps/1.0.0" 
+   xmlns:wfs="http://www.opengis.net/wfs" 
+   xmlns:wps="http://www.opengis.net/wps/1.0.0" 
+   xmlns:ows="http://www.opengis.net/ows/1.1" 
+   xmlns:gml="http://www.opengis.net/gml" 
+   xmlns:ogc="http://www.opengis.net/ogc" 
+   xmlns:wcs="http://www.opengis.net/wcs/1.1.1" 
+   xmlns:xlink="http://www.w3.org/1999/xlink" 
+   xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsAll.xsd">
+  <ows:Identifier>gs:Count</ows:Identifier>
+  <wps:DataInputs>
+    <wps:Input>
+      <ows:Identifier>features</ows:Identifier>
+      <wps:Reference mimeType="application/json" xlink:href="http://geoserver/wps" method="POST">
+        <wps:Body>
+          <wps:Execute version="1.0.0" service="WPS">
+  <ows:Identifier>gs:Clip</ows:Identifier>
+  <wps:DataInputs>
+    <wps:Input>
+      <ows:Identifier>features</ows:Identifier>
+      <wps:Reference mimeType="text/xml" xlink:href="http://geoserver/wfs" method="POST">
+        <wps:Body>
+          <wfs:GetFeature service="WFS" version="1.0.0" outputFormat="GML2" xmlns:topp="http://www.openplans.org/topp">
+            <wfs:Query typeName="topp:states"/>
+          </wfs:GetFeature>
+        </wps:Body>
+      </wps:Reference>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>clip</ows:Identifier>
+      <wps:Data>
+        <wps:ComplexData mimeType="application/wkt"><![CDATA[POLYGON((-114.049851 46.895869, -114.043593 46.895869, -114.043593 46.891552, -114.049851 46.891552, -114.049851 46.895869))]]></wps:ComplexData>
+      </wps:Data>
+    </wps:Input>
+  </wps:DataInputs>
+  <wps:ResponseForm>
+    <wps:RawDataOutput mimeType="application/json">
+      <ows:Identifier>result</ows:Identifier>
+    </wps:RawDataOutput>
+  </wps:ResponseForm>
+          </wps:Execute>
+        </wps:Body>
+      </wps:Reference>
+    </wps:Input>
+  </wps:DataInputs>
+  <wps:ResponseForm>
+    <wps:RawDataOutput>
+      <ows:Identifier>result</ows:Identifier>
+    </wps:RawDataOutput>
+  </wps:ResponseForm>
+</wps:Execute>
+```

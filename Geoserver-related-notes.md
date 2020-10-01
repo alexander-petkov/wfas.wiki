@@ -92,3 +92,59 @@ http://localhost:8080/geoserver/wps?SERVICE=WPS
    %26typeName%3Dtopp%3Astates
    %26cql_filter%3DINTERSECTS(the_geom%2CPOLYGON((-114.049851%2046.895869%2C%20-114.043593%2046.895869%2C%20-114.043593%2046.891552%2C%20-114.049851%2046.891552%2C%20-114.049851%2046.895869)))
    &Rawdataoutput=result=@mimetype=text/csv
+```
+
+### HTTP Post
+
+The WPS Execute request is specified in the form of an XML document. Here is a working example for the same request as above, but in XML for via POST:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<wps:Execute version="1.0.0" service="WPS" 
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+   xmlns="http://www.opengis.net/wps/1.0.0" 
+   xmlns:wfs="http://www.opengis.net/wfs" 
+   xmlns:wps="http://www.opengis.net/wps/1.0.0"
+   xmlns:ows="http://www.opengis.net/ows/1.0" 
+   xmlns:gml="http://www.opengis.net/gml" 
+   xmlns:ogc="http://www.opengis.net/ogc" 
+   xmlns:wcs="http://www.opengis.net/wcs/1.1.1" 
+   xmlns:xlink="http://www.w3.org/1999/xlink" 
+   xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsAll.xsd">
+<ows:Identifier>gs:Query</ows:Identifier>
+<wps:DataInputs>
+  <wps:Input>
+    <ows:Identifier>features</ows:Identifier>
+    <wps:Reference mimeType="text/xml" xlink:href="http://geoserver/wfs" method="POST">
+      <wps:Body>
+        <wfs:GetFeature service="WFS" version="1.0.0" xmlns:topp="http://www.openplans.org/topp">
+          <wfs:Query typeName="topp:states">
+            <ogc:Filter>
+              <ogc:Intersects>
+                <ogc:PropertyName>topp:the_geom</ogc:PropertyName>
+                <Literal>
+                  <gml:Polygon srsName="http://www.opengis.net/gml/srs/epsg.xml#4326">
+                    <gml:exterior>
+                      <gml:LinearRing>
+                        <gml:posList>-114.049851 46.895869 -114.043593 46.895869 -114.043593 46.891552 -114.049851 46.891552 -114.049851 46.895869</gml:posList>
+                      </gml:LinearRing>
+                    </gml:exterior>
+                  </gml:Polygon>
+                </Literal>
+              </ogc:Intersects>
+            </ogc:Filter>
+          </wfs:Query>
+        </wfs:GetFeature>
+      </wps:Body>
+    </wps:Reference>
+  </wps:Input>
+</wps:DataInputs>
+<wps:ResponseForm>
+  <wps:RawDataOutput>
+    <ows:Identifier>result</ows:Identifier>
+  </wps:RawDataOutput>
+</wps:ResponseForm>
+</wps:Execute>
+```
+**Explanation:** An Execute WPS request (gs:Count) is made to an internal GetFeature request via a reference. The source "http://geoserver/wfs" is a synonym for the local geoserver WFS. The request also includes a spatial filter. 
+Specifying the Polygon geometry had to be via the <<gml:exterior>>, instead of the <<gml:outerBoundaryIs>> tag. Also the srsName reference was needed. The tag <<gml:coordinates>> can be used  instead of <<gml:posList>>, but it is apparently deemed deprecated. 

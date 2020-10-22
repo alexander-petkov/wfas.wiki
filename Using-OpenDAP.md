@@ -70,3 +70,4 @@ variables:
 ```
 nccopy  "https://opendap.nccs.nasa.gov/dods/GEOS-5/fp/0.25_deg/fcast/inst1_2d_lfo_Nx/inst1_2d_lfo_Nx.20201021_00?tlml[0][0:10][0:10],time[0],lat[0:10],lon[0:10]" tlml.nc4
 ```
+Notice that each of the dimensions also has to be listed in the query string, and carry the same indexing as the tlml variable. 

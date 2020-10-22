@@ -39,7 +39,7 @@ gdal_translate -of GTiff -srcwin 175  450 185 120 -a_srs EPSG:4326 \
 ```
 2. Using NetCDF utilities
 
-   2.1 Querying a remote dataset for a single variable (tlml) using ncdump:
+  2.1 Querying a remote dataset for a single variable (tlml) using ncdump:
 
 ```
 ncdump -h  "https://opendap.nccs.nasa.gov/dods/GEOS-5/fp/0.25_deg/fcast/inst1_2d_lfo_Nx/inst1_2d_lfo_Nx.20201021_00?tlml" 

@@ -14,3 +14,13 @@ It is used widely in earth-science research settings but it is not limited to th
 format, an OPeNDAP client can request data from a wide variety of OPeNDAP servers, allowing researchers to enjoy flexibility 
 similar to the flexibility of the web.
 ```
+
+## Web guides
+
+1. [ OPeNDAP to GeoTIFF Workflow](https://wiki.earthdata.nasa.gov/display/SDT/OPeNDAP+to+GeoTIFF+Workflow)
+
+2. [How to download a spatial and variable subset of Level 1B data using OPeNDAP](https://disc.gsfc.nasa.gov/information/howto?title=How%20to%20download%20a%20spatial%20and%20variable%20subset%20of%20Level%201B%20data%20using%20OPeNDAP)
+
+3. Tutorial on [using the pydap client module](https://www.pydap.org/en/latest/client.html)
+
+4. Using [DODS – the GDAL OPeNDAP Grid Client](https://gdal.org/drivers/raster/dods.html)

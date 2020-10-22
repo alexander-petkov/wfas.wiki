@@ -24,3 +24,15 @@ similar to the flexibility of the web.
 3. Tutorial on [using the pydap client module](https://www.pydap.org/en/latest/client.html)
 
 4. Using [DODS – the GDAL OPeNDAP Grid Client](https://gdal.org/drivers/raster/dods.html)
+
+## Working examples:
+
+1. Download using GDAL:
+This example downloads the first time step for Surface Air Temperature (tlml), clips the data to CONUS using grid-based indexing, and assigns a projection. The reault is saved to Geotiff. Notice specifying x and y --the DODS driver needs to know which dimensions contain which spatial coordinates. The first index [0] is the first time step for tlml. 
+
+The DODS driver is currently limited to 2D data, hence the selection of a single time step to reduce the dataset to 2D.  
+
+```bash
+gdal_translate -of GTiff -srcwin 175  450 185 120 -a_srs EPSG:4326 \
+   "https://opendap.nccs.nasa.gov/dods/GEOS-5/fp/0.25_deg/fcast/inst1_2d_lfo_Nx/inst1_2d_lfo_Nx.20201021_00?tlml[0][y][x]" \
+   tlml.tiff

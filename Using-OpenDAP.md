@@ -35,4 +35,38 @@ The DODS driver is currently limited to 2D data, hence the selection of a single
 ```bash
 gdal_translate -of GTiff -srcwin 175  450 185 120 -a_srs EPSG:4326 \
    "https://opendap.nccs.nasa.gov/dods/GEOS-5/fp/0.25_deg/fcast/inst1_2d_lfo_Nx/inst1_2d_lfo_Nx.20201021_00?tlml[0][y][x]" \
-   tlml.tiff
+  tlml.tiff
+```
+2. Using NetCDF utilities
+
+   2.1 Querying a remote dataset for a single variable (tlml) using ncdump:
+
+```
+ncdump -h  "https://opendap.nccs.nasa.gov/dods/GEOS-5/fp/0.25_deg/fcast/inst1_2d_lfo_Nx/inst1_2d_lfo_Nx.20201021_00?tlml" 
+
+netcdf inst1_2d_lfo_Nx {
+dimensions:
+	lat = 721 ;
+	lon = 1152 ;
+	time = 240 ;
+variables:
+	float tlml(time, lat, lon) ;
+		tlml:_FillValue = 1.e+15f ;
+		tlml:missing_value = 1.e+15f ;
+		tlml:long_name = "surface_air_temperature " ;
+
+// global attributes:
+		:title = "GEOS5 FP 2d time-averaged land surface forcing" ;
+		:Conventions = "COARDS\n",
+			"GrADS" ;
+		:dataType = "Grid" ;
+		:history = "Wed Oct 21 07:01:18 EDT 2020 : imported by GrADS Data Server 2.0" ;
+		:extra_das_attribute = "This is an example of metadata added using a supplementary DAS file. See testdata/extra.das for the source." ;
+}
+```
+
+   2.2 Download a spatio-temporal subset for a single variable (tlml) using nccopy:
+
+```
+nccopy  "https://opendap.nccs.nasa.gov/dods/GEOS-5/fp/0.25_deg/fcast/inst1_2d_lfo_Nx/inst1_2d_lfo_Nx.20201021_00?tlml[0][0:10][0:10],time[0],lat[0:10],lon[0:10]" tlml.nc4
+```

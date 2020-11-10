@@ -3,10 +3,15 @@
 ### Aggregate functions for multiple features
 
 I wrote a wrapper for the gs:Aggregate WPS that generates Aggregate summaries for 1 or more features. 
-Agruments needed (at least 1, equal # of each):
+
+Input agruments needed (at least 1, equal # of each):
 1. features 
 2. function
 3. aggregationAttribute
+
+Output format:
+1. text/xml
+2. application/json
 
 Example HTTP Get:
 ```
@@ -115,6 +120,107 @@ curl --insecure -X GET \
    ;function=Sum
    ;aggregationAttribute=grid_code
    &Rawdataoutput=result=@mimetype=application/json"
+```
+Example HTTP Post:
+
+```bash
+curl --insecure -H "Content-type: xml" -X POST \
+   -d@aggregation_multiple.xml \ 
+  https://aws.wfas.net/geoserver/wps -o response.json
+```
+**aggregation_multiple.xml** contents:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?><wps:Execute version="1.0.0" service="WPS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.opengis.net/wps/1.0.0" xmlns:wfs="http://www.opengis.net/wfs" xmlns:wps="http://www.opengis.net/wps/1.0.0" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:gml="http://www.opengis.net/gml" xmlns:ogc="http://www.opengis.net/ogc" xmlns:wcs="http://www.opengis.net/wcs/1.1.1" xmlns:xlink="http://www.w3.org/1999/xlink" xsi:schemaLocation="http://www.opengis.net/wps/1.0.0 http://schemas.opengis.net/wps/1.0.0/wpsAll.xsd">
+  <ows:Identifier>gs:AggregateMultiple</ows:Identifier>
+  <wps:DataInputs>
+    <wps:Input>
+      <ows:Identifier>features</ows:Identifier>
+      <wps:Reference mimeType="text/xml" xlink:href="http://geoserver/wfs" method="POST">
+        <wps:Body>
+          <wfs:GetFeature service="WFS" version="1.0.0" outputFormat="GML2" xmlns:bing="http://bing.com">
+            <wfs:Query typeName="bing:usbuildings">
+            <ogc:Filter>
+              <ogc:Intersects>
+                <ogc:PropertyName>geom</ogc:PropertyName>
+                <Literal>
+                  <gml:Polygon srsName="http://www.opengis.net/gml/srs/epsg.xml#4326">
+                    <gml:exterior>
+                      <gml:LinearRing>
+                        <gml:posList>-114.049851 46.895869 -114.043593 46.895869 -114.043593 46.891552 -114.049851 46.891552 -114.049851 46.895869</gml:posList>
+                      </gml:LinearRing>
+                    </gml:exterior>
+                  </gml:Polygon>
+                </Literal>
+              </ogc:Intersects>
+            </ogc:Filter>
+          </wfs:Query>
+          </wfs:GetFeature>
+        </wps:Body>
+      </wps:Reference>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>features</ows:Identifier>
+      <wps:Reference mimeType="text/xml" xlink:href="http://geoserver/wfs" method="POST">
+        <wps:Body>
+          <wfs:GetFeature service="WFS" version="1.0.0" outputFormat="GML2" xmlns:wfas="https://www.wfas.net">
+            <wfs:Query typeName="wfas:population">
+            <ogc:Filter>
+              <ogc:Intersects>
+                <ogc:PropertyName>wkb_geometry</ogc:PropertyName>
+                <Literal>
+                  <gml:Polygon srsName="http://www.opengis.net/gml/srs/epsg.xml#4326">
+                    <gml:exterior>
+                      <gml:LinearRing>
+                        <gml:posList>-114.049851 46.895869 -114.043593 46.895869 -114.043593 46.891552 -114.049851 46.891552 -114.049851 46.895869</gml:posList>
+                      </gml:LinearRing>
+                    </gml:exterior>
+                  </gml:Polygon>
+                </Literal>
+              </ogc:Intersects>
+            </ogc:Filter>
+          </wfs:Query>
+          </wfs:GetFeature>
+        </wps:Body>
+      </wps:Reference>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>aggregationAttribute</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>fid</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+   <wps:Input>
+      <ows:Identifier>aggregationAttribute</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>grid_code</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+   <wps:Input>
+      <ows:Identifier>function</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>Count</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>function</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>Sum</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+    <wps:Input>
+      <ows:Identifier>singlePass</ows:Identifier>
+      <wps:Data>
+        <wps:LiteralData>false</wps:LiteralData>
+      </wps:Data>
+    </wps:Input>
+  </wps:DataInputs>
+  <wps:ResponseForm>
+    <wps:RawDataOutput mimeType="application/json">
+      <ows:Identifier>result</ows:Identifier>
+    </wps:RawDataOutput>
+  </wps:ResponseForm>
+</wps:Execute>
 ```
 Result:
 

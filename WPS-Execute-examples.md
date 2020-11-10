@@ -116,5 +116,19 @@ curl --insecure -X GET \
    ;aggregationAttribute=grid_code
    &Rawdataoutput=result=@mimetype=application/json"
 ```
+Result:
+
+```json
+[
+ {"GroupByAttributes":[],
+   "AggregationResults":[[159]],
+   "AggregationFunctions":["Count"],
+   "AggregationAttribute":"fid"},
+ {"GroupByAttributes":[],
+   "AggregationResults":[[636]],
+   "AggregationFunctions":["Sum"],
+   "AggregationAttribute":"grid_code"}
+]
+```
 
 

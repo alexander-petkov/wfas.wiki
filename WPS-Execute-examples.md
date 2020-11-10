@@ -99,3 +99,22 @@ Result:
 </AggregationResults>
 </list>
 ```
+### Building count and total population within a geometry
+
+Example HTTP Get (URL encoded)
+
+```bash
+curl --insecure -X GET \
+   "https://aws.wfas.net/geoserver/wps?
+   SERVICE=WPS&REQUEST=Execute
+   &Identifier=gs:AggregateMultiple
+   &DataInputs=features=@xlink:href=http%3A%2F%2Fgeoserver%2Fwfs%3FVersion%3D1.0.0%26typeName=bing:usbuildings%26cql_filter%3DINTERSECTS(geom%2CPOLYGON((-114.049851%2046.895869%2C%20-114.043593%2046.895869%2C%20-114.043593%2046.891552%2C%20-114.049851%2046.891552%2C%20-114.049851%2046.895869)))
+   ;function=Count
+   ;aggregationAttribute=fid
+   ;features=@xlink:href=http%3A%2F%2Fgeoserver%2Fwfs%3FVersion%3D1.0.0%26typeName=wfas:population%26cql_filter%3DINTERSECTS(wkb_geometry%2CPOLYGON((-114.049851%2046.895869%2C%20-114.043593%2046.895869%2C%20-114.043593%2046.891552%2C%20-114.049851%2046.891552%2C%20-114.049851%2046.895869)))
+   ;function=Sum
+   ;aggregationAttribute=grid_code
+   &Rawdataoutput=result=@mimetype=application/json"
+```
+
+

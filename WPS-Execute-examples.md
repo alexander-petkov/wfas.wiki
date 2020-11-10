@@ -237,4 +237,14 @@ Result:
 ]
 ```
 
+```xml
+<list>
+ <AggregationResults>
+   <Count>159</Count>
+ </AggregationResults>
+ <AggregationResults>
+   <Sum>636.0</Sum>
+ </AggregationResults>
+</list>
+```
 

@@ -163,7 +163,7 @@ Run SSM commands:
 
 - [x] Remove EFS volume.
 
-- [ ] Build alpine-based Geoserver Docker container.
+- [x] Build alpine-based Geoserver Docker container.
 
 ** UPDATE:** I think I will go with a EBS volume which is NFS exported to other clients. Mount command for the template:
 

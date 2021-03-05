@@ -213,3 +213,15 @@ Here is an example with chaining WPS requests, where the <gs:Count> WPS request 
   </wps:ResponseForm>
 </wps:Execute>
 ```
+## WCS Requests
+
+### GetCoverage
+
+1. Output format
+ To request a coverage in NetCDF format:
+
+`format=application/x-netcdf`
+
+2. Subsetting
+
+3. Reprojecting output

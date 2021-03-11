@@ -237,6 +237,8 @@ Similarly, other dimensions can be subsetted (example: a spatial subset for Cali
 
 `subset=Lat(30,42)&subset=Long(-125,-115)`
 
+**NOTE:** Spatial coordinates need to be specified in native for the coverage CRS coordinates. Also, axes need to be specified as their names as listed in DescribeCoverage. 
+ 
 3. Reprojecting output
 
 `outputCRS=http://www.opengis.net/def/crs/EPSG/0/4326`

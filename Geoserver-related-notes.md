@@ -223,5 +223,22 @@ Here is an example with chaining WPS requests, where the <gs:Count> WPS request 
 `format=application/x-netcdf`
 
 2. Subsetting
+Subsetting on dimensions is achieved by using a _**subset=**_ key/value pair arguments. 
+
+Subsetting time (single step):
+
+`subset=time("2021-03-22T09:00:00Z")`
+
+Subsetting time (24-hour range):
+
+`subset=time("2021-03-22T00:00:00Z","2021-03-22T23:59:59Z")` 
+
+Similarly, other dimensions can be subsetted (example: a spatial subset for California):
+
+`subset=Lat(30,42)&subset=Long(-125,-115)`
 
 3. Reprojecting output
+
+`outputCRS=http://www.opengis.net/def/crs/EPSG/0/4326`
+
+Source: [Geosolutions: Retrieving coverage data](https://geoserver.geo-solutions.it/educational/en/wcs/get.html)

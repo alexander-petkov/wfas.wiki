@@ -244,3 +244,9 @@ Similarly, other dimensions can be subsetted (example: a spatial subset for Cali
 `outputCRS=http://www.opengis.net/def/crs/EPSG/0/4326`
 
 Source: [Geosolutions: Retrieving coverage data](https://geoserver.geo-solutions.it/educational/en/wcs/get.html)
+
+## Filtering
+### CQL Filter via rest:
+```curl  -v -u admin:geoserver -XGET "http://localhost:8081/geoserver/rest/workspaces/gfs_sa/coveragestores/TMP/coverages/Temperature/index/granules.xml?filter=(time%20LT%20'2021-07-14T04:00:00Z')"```
+Notes on filtering Imagemosaic coverages:
+https://docs.geoserver.geo-solutions.it/edu/en/multidim/rest/index.html

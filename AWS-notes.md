@@ -57,3 +57,8 @@ This can be done once, when building the tomcat image. Here test.wfas.net is the
 Everything now should be over https, including images:
 
 [[images/Screenshot from 2020-08-10 14-09-01.png]]
+
+## S3 Notes:
+
+### S3 Bucket Policy documentation:
+https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-bucket-policies.html#example-bucket-policies-use-case-2

@@ -1,6 +1,3 @@
-## This page will hold working WPS execute example requests.
-
-
 ## Aggregate functions for multiple features
 
 I wrote a wrapper for the gs:Aggregate WPS that generates Aggregate summaries for 1 or more features. 

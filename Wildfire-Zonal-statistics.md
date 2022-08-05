@@ -12,10 +12,10 @@ There are 2 versions of generating these zonal statistics--one is a Python scrip
 
 ### 1. Python script
 
-The Python script can be accessed through [https://aws.wfas.net:4443/cgi/zonal_stats_test.py](https://aws.wfas.net:4443/cgi/zonal_stats_test.py?zoneurl=http://wfas.net/tmp/Incident_Perimeters_2022_Nat.geojson)
+The Python script can be accessed through [https://aws.wfas.net:4443/cgi-bin/zonal_stats.py](https://aws.wfas.net:4443/cgi-bin/zonal_stats.py)
 
 It takes as input one parameter--_**zoneurl**_ . The script expects a link to a geojson resource with a polygon geometry type, and _**latitude**_ & _**longitude**_ parameters for the fire origin.
 
 A complete request is as follows:
 
-https://aws.wfas.net:4443/cgi/zonal_stats_test.py?zoneurl=http://wfas.net/tmp/Incident_Perimeters_2022_Nat.geojson
+https://aws.wfas.net:4443/cgi-bin/zonal_stats.py?zoneurl=http://wfas.net/tmp/Incident_Perimeters_2022_Nat.geojson

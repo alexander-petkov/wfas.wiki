@@ -48,7 +48,7 @@ https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html
 
 This can be done once, when building the tomcat image. Here test.wfas.net is the subdomain registered on Rackspace for the load balancer. 
 
-2. The target group should have port the exposed Tomcat port as a registered target:
+2. The target group should have the exposed Tomcat port as a registered target:
 
 [[images/Screenshot from 2020-08-10 13-49-20.png]]
 

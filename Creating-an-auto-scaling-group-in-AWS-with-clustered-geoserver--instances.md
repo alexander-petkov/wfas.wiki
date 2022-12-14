@@ -13,7 +13,7 @@ The following steps need to happen upon instance initializaion and termination.
 
 #### Actions upon starting up:
 
-1. Attach the S-shared EBS volume, where Geoserver data resides.
+1. Attach the NFS-shared EBS volume, where Geoserver data resides.
 2. Join the Docker swarm. 
 3. Start a docker service on this node, using constraints.
 
@@ -105,13 +105,55 @@ sudo docker service create \
   ]
 }
 ```
+#### Step 3. Create IAM roles:
 
-#### Step 3. Create an SNS Topic (WFASInstanceTerminationTopic)
+```
+aws iam get-role --role-name apetkov_SNSRoleForAutoScaling
+{
+    "Role": {
+        "Description": "Allows EC2 Auto Scaling to publish to SNS and SQS notification targets in your account.", 
+        "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17", 
+            "Statement": [
+                {
+                    "Action": "sts:AssumeRole", 
+                    "Effect": "Allow", 
+                    "Principal": {
+                        "Service": "autoscaling.amazonaws.com"
+                    }
+                }
+            ]
+        }, 
+        "MaxSessionDuration": 3600, 
+        "RoleId": "AROA54LLJTGNXV2NPEWTN", 
+        "CreateDate": "2022-12-09T14:32:49Z", 
+        "RoleName": "apetkov_SNSRoleForAutoScaling", 
+        "Path": "/", 
+        "RoleLastUsed": {
+            "Region": "us-west-2", 
+            "LastUsedDate": "2022-12-12T08:50:44Z"
+        }, 
+        "Arn": "arn:aws:iam::954244635035:role/apetkov_SNSRoleForAutoScaling"
+    }
+}
+
+aws iam list-attached-role-policies --role-name apetkov_SNSRoleForAutoScaling
+{
+    "AttachedPolicies": [
+        {
+            "PolicyName": "AutoScalingNotificationAccessRole", 
+            "PolicyArn": "arn:aws:iam::aws:policy/service-role/AutoScalingNotificationAccessRole"
+        }
+    ]
+}
+
+```
+#### Step 4. Create an SNS Topic (WFASInstanceTerminationTopic)
 --topic arn:aws:sns:us-west-2:954244635035:WFASInstanceTerminationTopic
 
 **TODO:** How to delete subscriptions? Update: Edit subscriptions by going to Amazon SNS console and then choose the Subscriptions link.
 
-#### Step 4. Create an autoscale group (owf-wfas-geoserver-autoscale-group) in EC2 Console->AutoScaling Groups
+#### Step 5. Create an autoscale group (owf-wfas-geoserver-autoscale-group) in EC2 Console->AutoScaling Groups
  1. Group details--define a name, and desired/min/max capacity
  2. Launch Template--select the launch template defined above
  3. Load Balancing--select the  geoserver-instances target group

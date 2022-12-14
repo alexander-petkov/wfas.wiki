@@ -61,7 +61,7 @@ sudo docker service create \
   --name geoserver-`uname -n|cut -d '.' -f 1` \
   wfas/wfas-repo:geoserver-2.18.5-alpine
 ```
-Execute action upon termination:
+#### Acions upon termination:
 
 5. Remove docker service
 6. Demote node on docker swarm
@@ -69,7 +69,7 @@ Execute action upon termination:
 8. Detach EBS volume. 
 9. Remove instance from load balancer? 
 
---create a document using the Amazon Systems Manager console (under Shared Resources->Documents): 
+#### Step 2. Create a document using the Amazon Systems Manager console (under Shared Resources->Documents): 
 
      act-on-terminate-document
 
@@ -106,6 +106,33 @@ Execute action upon termination:
 }
 ```
 
+#### Step 3. Create an SNS Topic (WFASInstanceTerminationTopic)
+--topic arn:aws:sns:us-west-2:954244635035:WFASInstanceTerminationTopic
+
+**TODO:** How to delete subscriptions? Update: Edit subscriptions by going to Amazon SNS console and then choose the Subscriptions link.
+
+#### Step 4. Create an autoscale group (owf-wfas-geoserver-autoscale-group) in EC2 Console->AutoScaling Groups
+ 1. Group details--define a name, and desired/min/max capacity
+ 2. Launch Template--select the launch template defined above
+ 3. Load Balancing--select the  geoserver-instances target group
+ 4. Tags (key:value, tag new instances set to 'yes'):
+```
+    Environment: DEV
+    Name: owf-wfas-geoserver-autoscale-group-worker-node 
+    Project: WeatherStream
+```
+ 5. Automatic scaling: 2 Simple scaling up and down policies with CPU Util >=90 and <=10 conditions
+ 6. Create a lifecycle hook **owf-act-on-terminate-document** (Instance Management:Lifecycle Hooks), with autoscaling:EC2_INSTANCE_TERMINATING Lifecycle transition, Default result CONTINUE, and 600 sec Heartbeat timeout. I also registered the SNS Topic to this lifecycle hook, using aws cli:
+
+```
+aws autoscaling put-lifecycle-hook \
+     --lifecycle-hook-name owf-act-on-terminate-document \
+     --auto-scaling-group-name owf-wfas-geoserver-autoscale-group \
+     --lifecycle-transition autoscaling:EC2_INSTANCE_TERMINATING \
+     --notification-target-arn arn:aws:sns:us-west-2:954244635035:WFASInstanceTerminationTopic \
+     --role-arn arn:aws:iam::954244635035:role/apetkov_SNSRoleForAutoScaling
+```  
+
 
 Tutorials on running commands upon termination:
 
@@ -114,18 +141,8 @@ Tutorials on running commands upon termination:
 * [Amazon EC2 Auto Scaling lifecycle hooks...](https://blog.fourninecloud.com/auto-scaling-lifecycle-hooks-to-export-server-logs-when-instance-terminating-58e06d7c0d6a)
 
 Steps taken, following the [last guide](https://blog.fourninecloud.com/auto-scaling-lifecycle-hooks-to-export-server-logs-when-instance-terminating-58e06d7c0d6a) in the list above:
-1. Create an SNS Topic (WFASInstanceTerminationTopic)
---topic arn:aws:sns:us-west-2:954244635035:WFASInstanceTerminationTopic
-
-**TODO:** How to delete subscriptions? Update: Edit subscriptions by going to Amazon SNS console and then choose the Subscriptions link.
-
 2. Create IAM roles for instance and lambda function.
 
---create policy: apetkov_EC2AutoScaleWithSNSPolicy
-
---create the EC2 Instance Role: apetkov-EnablesEC2ToAccessSystemsManagerRole
-
---create the IAM Role for AWS Lambda function: apetkov_AWSLambdaFunctionRole
 
 --create/edit the lifecycle hook in the autoscale group: act-on-terminate
 

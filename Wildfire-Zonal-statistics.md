@@ -14,7 +14,7 @@ There are 2 versions of generating these zonal statistics--one is a Python scrip
 
 ### 1. Python script
 
-The Python script can be accessed through [https://aws.wfas.net:4443/cgi-bin/zonal_stats.py](https://aws.wfas.net:4443/cgi-bin/zonal_stats.py)
+The Python script can be accessed through [https://wfas.firenet.gov:4443/cgi-bin/zonal_stats.py](https://wfas.firenet.gov:4443/cgi-bin/zonal_stats.py)
 
 It takes as input 3 parameters:
 1. _**zoneurl**_ (mandatory): A link to a geojson resource with a polygon geometry type, and _**latitude**_ & _**longitude**_ parameters for the fire origin.

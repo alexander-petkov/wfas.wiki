@@ -28,7 +28,7 @@ The raster bands, as required by Flammap/Farsite are as follows:
 
 ### Web interface
 
-This service can be accessed from [aws.wfas.net/geoserver/web](http://aws.wfas.net/geoserver/web/)
+This service can be accessed from [wfas.firenet.gov/geoserver/web](https://wfas.firenet.gov/geoserver/web/)
 1. Go to the [WPS Request Bulder](https://aws.wfas.net/geoserver/web/wicket/bookmarkable/org.geoserver.wps.web.WPSRequestBuilder) page.
 2. Choose gs:LandscapeExport from the drop-down list:
 [[images/Screenshot from 2020-05-05 09-56-50.png]]
@@ -49,7 +49,7 @@ It is possible to extract weather data by using a HTTP Get request, either via a
 Below is an example of such a request using curl, where the extracted data is saved to **landscape.tif**. Note that only the **Longitude** and **Latitude** parameters are mandatory, others are optional:
 
 ```bash
-curl "https://aws.wfas.net/geoserver/ows?service=WPS&version=1.0.0
+curl "https://wfas.firenet.gov/geoserver/ows?service=WPS&version=1.0.0
              &request=execute
              &identifier=gs:LandscapeExport
              &DataInputs=Longitude=-114;Latitude=45;

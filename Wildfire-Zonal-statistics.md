@@ -8,7 +8,13 @@ The calculated statistics for each raster are:
 
 * Raster value at fire origin 
 * Minimum, maximum, mean, and median values within the polygon.
-* A histogram of raster values within the polygon. The histogram can be binned and calculated as percentages of total pixel count with optional input parameters (see below)
+* A histogram of raster values within the polygon. The histogram can be binned and calculated as percentages of total pixel count with optional input parameters (see below). The rasters, for which statistics are compiled, are:
+     --Elevation
+     --Landform
+     --Slope
+     --ERC Percentile (optional)
+     --BI Percentile (optional)
+     --Fire Danger Index (optional)
 
 There are 2 versions of generating these zonal statistics--one is a Python script, and the other is developed in Java, and deployed as a Geoserver WPS. 
 

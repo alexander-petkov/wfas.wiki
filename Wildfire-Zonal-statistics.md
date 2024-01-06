@@ -40,5 +40,13 @@ A complete request is as follows:
 
 https://wfas.firenet.gov:4443/cgi-bin/zonal_stats.py?zoneurl=http://wfas.net/tmp/Incident_Perimeters_2022_Nat.geojson&bins=5&percent=true
 
-The result is a geojson stream of the input data with Elevation, Landform, and Slope properties added:
 ![Screenshot from 2022-08-05 05-57-41](https://user-images.githubusercontent.com/39599557/183433176-197e56a3-1b01-4800-bdbd-77a514ab092a.png)
+
+Currently, the script computes statistics for CONUS and South America. 
+New regions can be added in  [regions.py](https://github.com/alexander-petkov/wfas/blob/master/bin/regions.py)
+
+Example request for CONUS:
+https://wfas.firenet.gov:4443/cgi-bin/zonal_stats.py?zoneurl=http://wfas.net/tmp/Incident_Perimeters_2022_Nat.geojson&bins=5&percent=true
+
+Example request for South America with ERC, BI, and SFDI included:
+https://wfas.firenet.gov:4443/cgi-bin/zonal_stats.py?zoneurl=http://wfas.net/tmp/sa_buffered_points.geojson&bins=5&erc=true&bi=true&sfdi=true

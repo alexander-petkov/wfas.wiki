@@ -33,7 +33,21 @@ This service can be accessed from [wfas.firenet.gov/geoserver/web](https://wfas.
 2. Choose gs:LandscapeExport from the drop-down list:
 [[images/Screenshot from 2020-05-05 09-56-50.png]]
 3. Enter your desired parameters. Fields denoted with * are mandatory.
-* Longitude and latitude coordinates--if the entered coordinates do not fall within the Continental US, Alaska or Hawaii. the process will terminate.
+* POINT or POLYGON geometry--the algorithm checks for POINT geometry first, then for a POLYGON. If neither is provided, the process terminates.
+
+  Example WKT inputs:
+  ```
+  POINT( -110 40)
+  POLYGON ((-109.9 40.1, -109.9 39.9, -110.1 39.9, -110.1 40.1, -109.9 40.1))
+  ```
+
+  Example JSON inputs: 
+  ```
+  {"type":"Point","coordinates":[-110,40]}
+  {"type":"Polygon","coordinates":[[[-109.9,40.1],[-109.9,39.9],[-110.1,39.9],[-110.1,40.1],[-109.9,40.1]]]}
+  ```
+
+
 * Landfire version--currently LF105 (for version 1.0.5) through LF140 (for version 1.4.0). Default value is LF140.
 * Output resolution:  minimum value 0.1 (10 times coarser resolution), maximum=1 (original resolution). Default value is 1.
 

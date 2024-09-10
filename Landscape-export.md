@@ -46,11 +46,11 @@ This service can be accessed from [wfas.firenet.gov/geoserver/web](https://wfas.
   {"type":"Point","coordinates":[-110,40]}
   {"type":"Polygon","coordinates":[[[-109.9,40.1],[-109.9,39.9],[-110.1,39.9],[-110.1,40.1],[-109.9,40.1]]]}
   ```
-
+* Coordinate reference system for the input geometry--default is  EPSG:4326.
 
 * Landfire version--currently LF105 (for version 1.0.5) through LF140 (for version 1.4.0). Default value is LF140.
 * Output resolution:  minimum value 0.1 (10 times coarser resolution), maximum=1 (original resolution). Default value is 1.
-
+* Dеsired extent (in miles)--minimum 5, maximum 60 miles. Default value is 5 miles.
 A screen capture with example inputs:
 [[images/Screenshot from 2020-08-11 13-36-31.png]]
 

@@ -49,7 +49,7 @@ This service can be accessed from [wfas.firenet.gov/geoserver/web](https://wfas.
 * Coordinate reference system for the input geometry--default is  EPSG:4326.
 
 * Landfire version--currently LF105 (for version 1.0.5) through LF140 (for version 1.4.0). Default value is LF140.
-* Output resolution:  minimum value 0.1 (10 times coarser resolution), maximum=1 (original resolution). Default value is 1.
+* Resolution:  pixel resolution in meters, where minimum value is 30, and  maximum value is 300. Default value is 30.
 * Dеsired extent (in miles)--minimum 5, maximum 60 miles. Default value is 5 miles.
 
 To generate a 8-band Landscape raster, click "Execute process". "Generate XML from process inputs/outputs" creates an XML document, useful for command line requests.  

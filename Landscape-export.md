@@ -33,7 +33,7 @@ This service can be accessed from [wfas.firenet.gov/geoserver/web](https://wfas.
 2. Choose gs:LandscapeExport from the drop-down list:
 [[images/Screenshot from 2020-05-05 09-56-50.png]]
 3. Enter your desired parameters. Fields denoted with * are mandatory.
-* POINT or POLYGON geometry--the algorithm checks for POINT geometry first, then for a POLYGON. If neither is provided, the process terminates.
+* POINT or POLYGON geometry--the algorithm checks for POINT geometry first, then for a POLYGON. If neither is provided, the process terminates. If both are supplied, the point is input geometry. 
 
   Example WKT inputs:
   ```
@@ -51,22 +51,21 @@ This service can be accessed from [wfas.firenet.gov/geoserver/web](https://wfas.
 * Landfire version--currently LF105 (for version 1.0.5) through LF140 (for version 1.4.0). Default value is LF140.
 * Output resolution:  minimum value 0.1 (10 times coarser resolution), maximum=1 (original resolution). Default value is 1.
 * Dеsired extent (in miles)--minimum 5, maximum 60 miles. Default value is 5 miles.
-A screen capture with example inputs:
-[[images/Screenshot from 2020-08-11 13-36-31.png]]
 
 To generate a 8-band Landscape raster, click "Execute process". "Generate XML from process inputs/outputs" creates an XML document, useful for command line requests.  
 
 ### HTTP Get
 
-It is possible to extract weather data by using a HTTP Get request, either via a browser, or a command line utility such as curl or wget (useful for scripted requests). The input parameters are provided as key/value pairs as part of the URL, and separated by a semicolon (;). The symbols '+' or '%20' are used to encode spaces in parameter names and values. 
+It is possible to extract weather data by using a HTTP Get request, either via a browser, or a command line utility such as curl or wget (useful for scripted requests). The input parameters are provided as key/value pairs as part of the URL, and separated by a semicolon (;). The symbols '+' or '%20' are used to encode spaces in parameter names and values. String values should be URL encoded, this applies most of all to the supplied geometry.
 
-Below is an example of such a request using curl, where the extracted data is saved to **landscape.tif**. Note that only the **Longitude** and **Latitude** parameters are mandatory, others are optional:
+Below is an example of such a request using curl, where the extracted data is saved to **landscape.tif**. Either **point** or **polygon** parameter needs to be supplied, along with **sourceCRS**. Other parameters are optional:
 
 ```bash
 curl "https://wfas.firenet.gov/geoserver/ows?service=WPS&version=1.0.0
              &request=execute
              &identifier=gs:LandscapeExport
-             &DataInputs=Longitude=-114;Latitude=45;
+             &DataInputs=point=POINT%28-110%2040%29;
+             sourceCRS=EPSG:4326;
              Version=LF140;
              Resolution=30;
              Extent=5

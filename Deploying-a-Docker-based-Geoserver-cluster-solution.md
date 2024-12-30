@@ -1,5 +1,12 @@
 Here I will document the steps I took along with any issues encountered during deployment of a Geoserver cluster with Docker. 
 
+At minimum, our Docker-based Geoserver deployment needs 3 main elements:
+1. A disk volume for the data and relevant scripts for daily updates. 
+2. A Postgis server, either Docker based or standalone. At present our AWS deployment uses a dedicated RDB instance.
+3. A Docker container running Geoserver ( 2.24.4 at the time of this writing).
+
+### Single node instance:
+1. Make an EBS volume and copy all current data onto it. Mount this volume on /mnt/cephfs (the mount point is a holdover for when weused this setup on the Plume cluster at the Firelab)
 ### Initialize a Docker swarm and add nodes
 
 A Docker swarm is based on a manager/worker node structure, where the nodes are either physical machines or virtual instances. 

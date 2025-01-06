@@ -11,7 +11,7 @@ At minimum, our Docker-based Geoserver deployment needs 3 main elements:
 3. Mount this volume on /mnt/cephfs (the mount point is a holdover for when we used this setup on the Plume cluster at the Firelab).
 4. Deploy a Postgres server with Postgis extension (via container or RDB instance). 
 5. Load the wfas database onto the Postgis server.  
-6. Deploy a single node Goeserver instance via docker container. 
+6. Deploy a single node Geoserver instance via docker container. 
 
 ### Initialize a Docker swarm and add nodes
 

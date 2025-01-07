@@ -11,7 +11,54 @@ At minimum, our Docker-based Geoserver deployment needs 3 main elements:
 3. Mount this volume on /mnt/cephfs (the mount point is a holdover for when we used this setup on the Plume cluster at the Firelab).
 4. Deploy a Postgres server with Postgis extension (via container or RDB instance). 
 5. Load the wfas database onto the Postgis server.  
-6. Deploy a single node Geoserver instance via docker container. 
+6. Deploy a single node Geoserver instance via docker container. Example Docker file, using an image built with WFAS extensons:
+
+```
+version: "3.7"
+ 
+services:
+  geoserver_adm:
+    image: wfas/wfas-repo:geoserver-2.24.4-alpine
+    depends_on:
+      - broker
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+    ports:
+      - target: 8080
+        published: 8081
+        protocol: tcp
+        mode: host 
+    volumes:
+      - type: bind
+        source: /mnt/cephfs/geoserver/data_dir
+        target: /opt/geoserver/data_dir
+      - type: bind
+        source: /mnt/cephfs
+        target: /mnt/cephfs
+    environment:
+      - CLUSTER_CONFIG_DIR=/opt/geoserver/data_dir/cluster/master
+      - GEOSERVER_LOG_LOCATION=/opt/geoserver/logs/geoserver.log
+      - COOKIE=JSESSIONID prefix
+      - GWC_DISKQUOTA_DISABLED="true"
+      - GWC_METASTORE_DISABLED="true"
+      - instanceName=master
+      - POSTGRES_ADDR=
+      - POSTGRES_PORT=
+      - DBNAME=
+      - PROXY_NAME=
+      - PROXY_HTTPS_PORT=  
+    deploy:
+      restart_policy:
+        condition: any
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints: [node.hostname==]
+      update_config:
+        delay: 2s
+```
 
 ### Initialize a Docker swarm and add nodes
 

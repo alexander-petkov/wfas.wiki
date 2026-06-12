@@ -54,4 +54,5 @@ Example request for South America with ERC, BI, and SFDI included:
 https://wfas.firenet.gov:4443/cgi-bin/zonal_stats.py?zoneurl=http://wfas.net/tmp/sa_buffered_points.geojson&bins=5&erc=true&bi=true&sfdi=true
 
 Example request for North Africa:
+
 https://wfas.firenet.gov:4443/cgi-bin/zonal_stats.py?zoneurl=http://wfas.net/data/jujura.geojson&bins=5&percent=true

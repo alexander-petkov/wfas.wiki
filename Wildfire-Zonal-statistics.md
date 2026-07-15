@@ -42,7 +42,7 @@ https://wfas.firenet.gov:4443/cgi-bin/zonal_stats.py?zoneurl=http://wfas.net/tmp
 
 ![Screenshot from 2022-08-05 05-57-41](https://user-images.githubusercontent.com/39599557/183433176-197e56a3-1b01-4800-bdbd-77a514ab092a.png)
 
-Currently, the script computes statistics for CONUS and South America. 
+Currently, the script computes statistics for CONUS,South America, and North Africa. 
 New regions can be added in  [regions.py](https://github.com/alexander-petkov/wfas/blob/master/bin/regions.py)
 
 Example request for CONUS:

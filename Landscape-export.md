@@ -5,7 +5,7 @@ The Landscape Export allows users to create an 8-band raster image, suitable for
 This service is implemented as a [Web Processing Service (WPS)](https://en.wikipedia.org/wiki/Web_Processing_Service) module as part of [Geoserver](http://geoserver.org/)
 
 ## Data availability
-The module uses [Landfire data](https://www.landfire.gov) at 30 meters resolution that covers CONUS, Alaska, Hawaii for [versions] up to 1.4.0, as well as Morocco (as of July, 2026). At the  
+The module uses [Landfire data](https://www.landfire.gov) at 30 meters resolution that covers CONUS, Alaska, Hawaii for [versions] up to 1.4.0, as well as Morocco (as of July, 2026). 
 
 Data can be requested for a pair of geographical longitude/latitude coordinates, for an area of size between 5 and 60 US miles.
 

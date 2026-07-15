@@ -5,7 +5,7 @@ The Landscape Export allows users to create an 8-band raster image, suitable for
 This service is implemented as a [Web Processing Service (WPS)](https://en.wikipedia.org/wiki/Web_Processing_Service) module as part of [Geoserver](http://geoserver.org/)
 
 ## Data availability
-The module uses [Landfire data](https://www.landfire.gov) at 30 meters resolution that covers CONUS, Alaska, and Hawaii, for [versions] up to 1.4.0.
+The module uses [Landfire data](https://www.landfire.gov) at 30 meters resolution that covers CONUS, Alaska, Hawaii for [versions] up to 1.4.0, as well as Morocco (as of July, 2026). At the  
 
 Data can be requested for a pair of geographical longitude/latitude coordinates, for an area of size between 5 and 60 US miles.
 
@@ -40,7 +40,19 @@ This service can be accessed from [wfas.firenet.gov/geoserver/web](https://wfas.
   POINT( -110 40)
   POLYGON ((-109.9 40.1, -109.9 39.9, -110.1 39.9, -110.1 40.1, -109.9 40.1))
   ```
-
+  Example WKT inputs for the centroid for Morocco, and for a polygon of 5 miles in length. Either **point** or **polygon** needs to be supplied:
+  ```
+  POINT (-6.3000 32.2000)
+  ```
+  ```
+  POLYGON((
+  -6.34281 32.16377,
+  -6.25719 32.16377,
+  -6.25719 32.23623,
+  -6.34281 32.23623,
+  -6.34281 32.16377
+))
+   ```
   Example JSON inputs: 
   ```
   {"type":"Point","coordinates":[-110,40]}
@@ -48,7 +60,7 @@ This service can be accessed from [wfas.firenet.gov/geoserver/web](https://wfas.
   ```
 * Coordinate reference system for the input geometry--default is  EPSG:4326.
 
-* Landfire version--currently LF105 (for version 1.0.5) through LF140 (for version 1.4.0). Default value is LF140.
+* Landfire version--currently LF105 (for version 1.0.5) through LF140 (for version 1.4.0). Default value is LF140. Use Morocco for that country. 
 * Resolution:  pixel resolution in meters, where minimum value is 30, and  maximum value is 300. Default value is 30.
 * Dеsired extent (in miles)--minimum 5, maximum 60 miles. Default value is 5 miles.
 
